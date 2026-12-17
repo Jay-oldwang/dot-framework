@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.1](#updating-a-private-copy)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.2](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -64,7 +64,7 @@ The first three reports cover the maintainer’s own work and controlled exercis
 | [Two accounts, five drafts. Which one should the next team edit?](case-studies/cross-account.en.md) | A second account verified the review copy, raised four questions and revised the plan with permission. The first account retrieved the revision and continued the same task. |
 | [Both roles changed. How did the team verify the previous draft?](case-studies/team-replacement.en.md) | A comparison confirmed that the old draft survived intact. In a separate interruption drill, the last recorded check was one version behind the saved text. |
 | [The recorder’s run had ended. Was the research still moving?](case-studies/recorder-resumption.en.md) | The lead had resumed the recorder twice before the user checked in. The team could retrieve the full review copy but only a summary of the partial draft. |
-| [Both links worked. Why did the team open the wrong draft?](case-studies/current-round.en.md) | Dot found that links to an old round could pass the check. We recreated two rounds and compared three missed cases before and after the fix. |
+| [Both links worked. Why did they point to an old round?](case-studies/current-round.en.md) | Dot found that two working links could hide the review draft in a synthetic example. The follow-up tests distinguish an active round from a continuation note or an archived snapshot. |
 
 Someone had to initiate and check recovery. Each account needs its own access. Unsaved material cannot be recovered from the workspace. **Unattended operation, automatic recovery after an unexpected failure and first-time setup of this public template on a fresh account remain unverified.**
 
@@ -258,7 +258,9 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The [v1.2.1 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.1) fixes a [check that let outdated links pass](case-studies/current-round.en.md). To upgrade from v1.2.0, update `tools/` and compare active round IDs and both checkpoint links with the [project home template](en/70-templates/project.md#current-work). Merge the overview, template, recorder guide and fourth field report in both languages as needed. Preserve historical records. Earlier copies can also use the [health check guide](#workspace-health-check) and [four field reports](#what-we-tested).
+The [v1.2.2 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.2) flags conflicting historical status, missing subproject links and stale task indexes. It also distinguishes active IDs from continuation notes. See the [fourth field report](case-studies/current-round.en.md).
+
+To upgrade from v1.2.1 or earlier, update `tools/` and merge the bilingual templates and guides as needed. **Verify the active ID and add it to the [project home](en/70-templates/project.md#current-work). Preserve the original logs.** If an old checkpoint still says “active”, follow the [health check guide](tools/README.en.md#check-the-active-round) to verify and label the snapshot.
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 

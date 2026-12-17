@@ -48,6 +48,7 @@ HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.+?)\s*$")
 ROUND_ID = re.compile(r"(?<![a-z0-9])R\d{3,}(?!\d)", re.I)
 CURRENT = re.compile(r"^(?:当前工作|当前轮次|有效轮次|current work|active rounds?|current rounds?)$", re.I)
 HISTORY = re.compile(r"^(?:历史|往期|归档|history\b|archive[d]?\b|past rounds?\b)", re.I)
+SNAPSHOT = re.compile(r"历史快照|归档快照|\b(?:archived|historical) snapshot\b", re.I)
 FIELDS = re.compile(
     r"^(进度(?:与判断)?|当前进度|下一步|记录位置|保存位置|最后回读|已保存到|"
     r"progress|next steps?|last saved|last verified|saved at)\s*[：:]\s*(.*)$", re.I
@@ -179,6 +180,24 @@ def round_rows(lines, single):
             yield number, line, False
 
 
+def row_label(line):
+    """Read visible labels without treating IDs in file paths as declarations."""
+    return LINK.sub(lambda m: m[0].split("](", 1)[0][1:], line).strip(" -*_\t")
+
+
+def declared_rounds(label):
+    """Only the round field is authoritative. Keep bare IDs on older home pages."""
+    label = label.replace("*", "").replace("\x60", "")
+    fields = re.findall(r"(?:当前(?:有效)?轮次|有效轮次|(?:active|current) round)\s*[：:]?\s*"
+                        r"(R\d{3,}(?:\s*(?:[/、,，&或和及]|\bor\b|\band\b)\s*R\d{3,})*)", label, re.I)
+    if fields:
+        label = " ".join(fields)
+    else:
+        label = re.sub(r"(?:从|接续自|\b(?:continued|resumed) from\b)\s*R\d{3,}", " ", label, flags=re.I)
+        label = re.split(r"备注[：:]|\bnotes?:", label, maxsplit=1, flags=re.I)[0]
+    return {rid.upper() for rid in ROUND_ID.findall(label)}
+
+
 def round_states(lines, english):
     """Read explicit status cues only in the project checkpoint, never the process history."""
     level = 0
@@ -192,12 +211,13 @@ def round_states(lines, english):
                 level = len(h[1])
         elif level:
             value = re.sub(r"^(?:轮次状态|本轮状态|状态|round status|status)\s*[：:]\s*", "",
-                           line.lower().replace("*", "").strip(" -+\t"))
+                           line.lower().replace("*", "").replace("\x60", "").strip(" -+\t"))
             value = re.sub(r"^r\d{3,}\s*[：:·-]?\s*", "", value)
             if re.match(r"^(?:本轮)?(?:已结束|已结案|已完结|已归档|已被替代|已由\s*r\d+\s*接替)|"
-                        r"^(?:this round is )?(?:closed|archived|superseded|ended)\b", value):
+                        r"^(?:this round (?:is|has) )?(?:closed|archived|superseded|ended)\b", value):
                 states.add("closed")
-            if re.match(r"^当前(?:送审轮|有效轮次|轮次|[。 ，,]|$)|^(?:active|current)(?: round)?(?:[.,]|$)", value):
+            if re.match(r"^当前(?:送审|有效轮次|轮次|[。 ，,]|$)|"
+                        r"^(?:this round is )?(?:active|current)(?: round)?(?:[.,]|$)", value):
                 states.add("active")
     return states
 
@@ -304,27 +324,13 @@ class Check:
             self.report("SKIPPED", file)
         return False
 
-    def indexed(self, index, folder, home=None):
+    def indexed(self, index, folder, home):
         # The index is read for membership only. Do not inspect unrelated projects.
         if not self.require(index, "MISSING_CORE"):
             return
         try:
-            rows = self.read(index) or []
-            for line, dest, _ in links(rows):
-                path = self.reference(index, dest)
-                if path == home and home is not None:
-                    return
-                if home is None and path is not None:
-                    if folder in path.parents and (path.name in ("工作记录.md", "work-log.md")
-                                                   or re.match(r"R\d{3}.*\.md$", path.name, re.I)):
-                        return
-                    # After promotion the row may point directly at the formal project.
-                    row = dict(rows)[line]
-                    task = re.match(r"T\d+", folder.name)[0]
-                    if re.search(rf"(?<!\w){task}(?!\d)", row) and path.is_relative_to(self.root):
-                        parts = path.relative_to(self.root).parts
-                        if len(parts) > 1 and re.match(r"\d\d-", parts[-2]) and path.stem == parts[-2][3:]:
-                            return
+            if any(self.reference(index, dest) == home for _, dest, _ in links(self.read(index) or [])):
+                return
         except (OSError, ValueError):
             self.report("UNREADABLE", index)
             return
@@ -336,11 +342,11 @@ class Check:
         except (ValueError, OSError):
             return None
 
-    def check_rounds(self, home, records, english):
+    def round_files(self, records):
         try:
             if regular(records) != "dir":
                 self.report("UNREADABLE", records)
-                return
+                return {}
             entries = list(records.iterdir())
         except FileNotFoundError:
             entries = []  # A project may exist before its first round.
@@ -349,24 +355,83 @@ class Check:
             match = ROUND_ID.match(path.name)
             if match and path.suffix.lower() == ".md" and regular(path) == "file":
                 rounds.setdefault(match[0].upper(), []).append(path)
+        return rounds
+
+    def check_task(self, folder, log, records, english):
+        """The task index must lead to the current log or the promoted project."""
+        index = folder.parent / "README.md"
+        first = self.require(log, "MISSING_LOG")
+        if not self.require(index, "MISSING_CORE"):
+            return
+        rounds = self.round_files(records)
+        if first:
+            rounds.setdefault("R001", []).append(log)
+        files = {p for paths in rounds.values() for p in paths}
+        task = re.match(r"T\d+", folder.name)[0]
+        targets = set()
+        try:
+            rows = self.read(index) or []
+        except (OSError, ValueError):
+            self.report("UNREADABLE", index)
+            return
+        for number, row in rows:
+            ids = re.findall(r"(?<![A-Za-z0-9])T\d{3,}(?!\d)", row_label(row))
+            if ids and task not in ids:
+                continue
+            for _, dest, _ in links([(number, row)]):
+                path = self.reference(index, dest)
+                if path in files:
+                    targets.add(path)
+                elif (path and task in ids and path.parent.parent == folder.parent.parent
+                      and re.match(r"\d\d-.+", path.parent.name)
+                      and path.name == path.parent.name[3:] + ".md"
+                      and self.require(path, "MISSING_HOME")):
+                    targets.add(path)
+        if not targets:
+            self.report("NOT_INDEXED", folder, detail=index.relative_to(self.root).as_posix())
+            return
+        if len(targets) > 1 or any(len(paths) > 1 for paths in rounds.values()):
+            self.report("ROUND_UNCLEAR", folder, detail=task)
+            return
+        if not targets <= files or len(files) < 2:
+            return  # A verified project link or a task still on its first log.
+        states = {}
+        for path in files:
+            try:
+                states[path] = round_states(self.read(path) or [], english)
+            except (OSError, ValueError):
+                self.report("UNREADABLE", path)
+                return
+        active = {p for p, state in states.items() if "active" in state}
+        open_logs = {p for p, state in states.items() if "closed" not in state}
+        if active and (active != targets or not active <= open_logs):
+            self.report("ROUND_MISMATCH", folder, detail=task)
+        elif not active and open_logs and open_logs != targets:
+            self.report("ROUND_UNCLEAR", folder, detail=task)
+
+    def check_rounds(self, home, records, english):
+        rounds = self.round_files(records)
         rows = round_rows(self.read(home) or [], sum(map(len, rounds.values())) == 1)
         wanted = {name.lower().replace(" ", "-") for name in checkpoint_names(english)}
         declared, targets = {}, {}
-        historical, item = set(), set()
+        historical, snapshots, item = set(), set(), set()
         inactive = False
         for number, line, history in rows:
+            label = row_label(line)
             if history:
+                row_files = set()
                 for _, dest, _ in links([(number, line)]):
                     path = self.reference(home, dest)
                     if path and path.parent == records and ROUND_ID.match(path.name):
-                        historical.add(path)
+                        row_files.add(path)
+                historical.update(row_files)
+                if len(row_files) == 1 and SNAPSHOT.search(label):
+                    snapshots.update(row_files)
                 item = set()
                 continue
-            # Keep visible IDs, including labels, separate from the paths they point at.
-            label = LINK.sub(lambda m: m[0].split("](", 1)[0], line).strip(" -*_\t")
             if re.match(r"^(?:无当前轮次|暂无有效轮次|项目已结案|no active rounds?\b|project closed\b)", label, re.I):
                 inactive = True
-            ids = {v.upper() for v in ROUND_ID.findall(label)}
+            ids = declared_rounds(label)
             if HEADING.match(line) or ids:
                 item = ids
             if len(ids) > 1:
@@ -396,8 +461,13 @@ class Check:
             except (OSError, UnicodeError):
                 self.report("UNREADABLE", paths[0])
                 continue
-            if "active" in states and paths[0] not in historical:
-                active.add(rid)
+            if paths[0] in snapshots and (rid in declared or rid in linked):
+                self.report("ROUND_MISMATCH", home, declared.get(rid, 0), rid)
+            if "active" in states:
+                if paths[0] not in historical:
+                    active.add(rid)
+                elif paths[0] not in snapshots and rid not in linked:
+                    self.report("ROUND_UNCLEAR", home, detail=rid)
             if "closed" in states and (rid in declared or rid in linked or "active" in states):
                 self.report("ROUND_MISMATCH", home, declared.get(rid, 0), rid)
         if not (linked or declared or active) and (inactive or not rounds):
@@ -422,17 +492,18 @@ class Check:
                     self.check_rounds(home, folder / rounds, bool(prefix))
                 self.indexed(base / index, folder, home)
             elif (folder.parent.parent == base and re.match(r"^\d\d-.+", folder.parent.name)
-                  and folder.parent.name[:2] not in ("01", "02", "03", "70")):
+                  and folder.parent.name[:2] not in ("01", "02", "03", "70")
+                  and folder.name not in (rounds, "资料", "工作成果", "materials", "deliverables")):
                 # A subproject has a same-named home and its own round namespace.
                 home = folder / (folder.name + ".md")
                 try:
                     if regular(home) == "file":
+                        self.indexed(folder.parent / (folder.parent.name[3:] + ".md"), folder, home)
                         self.check_rounds(home, folder / rounds, bool(prefix))
                 except FileNotFoundError:
                     pass
             if folder.parent == base / tasks and re.match(r"^T\d{3}", folder.name):
-                self.require(folder / log, "MISSING_LOG")
-                self.indexed(folder.parent / "README.md", folder)
+                self.check_task(folder, folder / log, folder / rounds, bool(prefix))
 
     def run(self):
         print(("Scope: " if self.en else "检查范围　") + self.scope.relative_to(self.root).as_posix())

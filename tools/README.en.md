@@ -38,12 +38,14 @@ Scan the project folder or the whole workspace to check its home page. Scanning 
 ```markdown
 ## Current work
 
-- Book selection · Active round R002 · [Project checkpoint](rounds/R002-selection.md#project-checkpoint) · [Recorder checkpoint](rounds/R002-selection.md#recorder-checkpoint)
+- Book selection · Active round R002 (continued from R001) · [Project checkpoint](rounds/R002-selection.md#project-checkpoint) · [Recorder checkpoint](rounds/R002-selection.md#recorder-checkpoint)
 ```
 
 Keep earlier links under “History and materials”. Before the first round, write “Not started”. After closing the project with no pending work, write “No active rounds” under “Current work”. Different items may have different active rounds. Update the links when rounds change and preserve the original drafts.
 
-The checker compares the declared round ID with both checkpoint targets and explicit project checkpoint states such as “Current round” or “Closed”. It still checks historical links for broken targets. If [an old round appears current](../case-studies/current-round.en.md) or the evidence is ambiguous, consult the latest decisions and delivered drafts. Never guess by the highest ID or file date.
+- **Check the current entry.** R001 in this example is a continuation note. Both links should lead to R002. In the project checkpoint, put `Round status: active` or `Round status: closed` on its own line. For older copies, verify the delivered draft and latest decisions before adding the ID to the home page. Never infer it from the highest number.
+- **Preserve past wording.** If a [historical checkpoint still says “active”](../case-studies/current-round.en.md), the checker asks for review. Once verified, add `Archived snapshot` beside its link in the home page’s history section, one round per line. The checker still tests those links.
+- **Check the handoff path.** Link each subproject home directly from its parent home. For a temporary task, link only its current log from the task index. After promotion, keep the task ID and point the entry to the formal project home.
 
 ## Read the results
 
@@ -63,7 +65,9 @@ Exit code `0` means no findings in the checked scope, `1` means findings need re
 
 ## Limits
 
-Active-round matching covers numbered top-level projects and direct subprojects with same-named home pages. For temporary tasks, the checker checks index membership, the first log and checkpoints. Verify which round to resume manually. It recognizes records such as `rounds/R001-topic.md` in the standard layout. It handles common inline Markdown links, images, headings and some HTML anchors. It ignores external links, hidden directories and fenced code examples. Check custom layouts, complex markup and renamed checkpoints manually. For non-Markdown attachments it only verifies that they open and contain data.
+The checker recognizes numbered top-level projects, direct subprojects with same-named home pages and temporary tasks in the standard layout. For temporary tasks, the first log counts as R001. Later logs follow `rounds/R002-topic.md`. If the active log is unclear, check the index against the project checkpoints. If all rounds have closed, verify the archive destination manually.
+
+The checker recognizes common inline Markdown links, images, headings, some HTML anchors and explicit status phrases. It ignores external links, hidden directories and fenced code examples. Check custom layouts, complex markup and renamed checkpoints manually. For non-Markdown attachments it only verifies that they open and contain data.
 
 The checker cannot tell whether the remote version is current, the original is correct, a former writer has stopped or permission is valid. It cannot discover deliverables nobody recorded or linked. A clean result does not replace reopening files, reviewing the work or obtaining approval.
 

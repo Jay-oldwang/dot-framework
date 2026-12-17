@@ -4,6 +4,8 @@ Formal projects and [temporary team tasks](/en/03-team-tasks/README.md) use this
 
 ## Project checkpoint
 
+Use one status line here, either `Round status: active` or `Round status: closed`. Record pauses separately. Changing rounds does not lift a pause.
+
 - **User's latest decision and current limits.** Key points from the user's words, time, basis, affected items, what must stop, and conditions for resuming. Keep a pause in effect until explicitly lifted.
 - **This round's task.** Project, item, goal, specific requirements and changes, acceptance criteria, account, appointments, assignments, authorized contact details for both roles and latest receipts, allowed and prohibited scope, actual start and pause or end times.
 - **Progress and assessment.** What has been done and why this approach was chosen, key failures and approaches ruled out, evidence for verified results and details of remaining gaps, and what completed work need not be repeated.
