@@ -39,6 +39,8 @@ In ordinary collaboration, Dot may directly improve the parts assigned to Dot. P
 
 ### Review and delivery
 
+At handoff, ask the recorder to [check the item](../../tools/README.en.md) and both checkpoints. Before an important delivery, check the current round and deliverable links again. Check manually when the script cannot run. The lead still opens and reviews the actual files. Resolve any missing critical version before delivering the affected work.
+
 - The lead reviews the actual delivered version and gives the recorder the basis for a status of verified, pending verification, failed, or blocked. Everyone uses the same candidate draft or fixed version. For unchanged parts, prior verification may be reused after checking the differences. Changes to facts, specialist judgment, scope, or commitments require lead review. If authorized to edit, Dot may handle pure formatting and minor wording changes. When instructed to “relay only,” even minor edits go back to the lead. The deliverer checks what was actually sent. The recorder saves the sent version and differences. Do not describe verification performed afterward as approval given beforehand.
 - Present work for the user’s review in the original conversation as requested. The task ID and draft version are sufficient. Save and verify the review version first. After sending, verify the version and actual delivery. If the material cannot be preserved, explain the gap under [blocked handoffs](handoffs.md#minimal-handoff-when-saving-is-blocked). Showing a draft to the user does not authorize external action.
 

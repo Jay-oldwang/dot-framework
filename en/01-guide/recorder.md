@@ -40,6 +40,8 @@ Record all authorized team work from intake onward. For work not yet formalized 
 
 ## Saving and confirming receipt
 
+Check the item folder at handoff and the current log before important deliveries. Run a [scoped health check](../../tools/README.en.md) with permission, a trusted script and a readable current copy. Otherwise check manually. Tell the lead which revision you checked, what you found and what remains unknown. Even with no findings, reopen deliverables through the normal entry point and verify their contents and version. The check leaves records unchanged.
+
 | Milestone | Recorder action |
 | --- | --- |
 | Intake or resumption | Save the specific goal, constraints, owners, existing deliverables, work in progress, and first step. Keep authorized ways to reach the team and the latest receipts accessible to both roles, and state explicitly if the original owner has not been located. For a new round, save the home page entry point too. Read back the first entry and report to the lead, listing missing items. |

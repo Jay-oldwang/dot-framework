@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [v1.1.0](#updating-a-private-copy)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.0](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -176,6 +176,24 @@ Wait for my confirmation before saving, then reopen and verify the changes.
 Do not enable a team, send anything externally or change permissions.
 ```
 
+## Workspace health check
+
+Can the next team find where work stopped and open the draft you reviewed? Ask Dot in plain language.
+
+```text
+Check whether this project is ready for handoff. Tell me which revision you checked, what needs attention and what you couldn't verify. Don't change anything.
+```
+
+Dot checks on first connection. At handoff and before an important delivery, the lead asks the recorder to check the relevant item. They can run the trusted script proactively with execution permission and a current local copy. With cloud read access alone, they follow the index, checkpoints and originals manually. The framework works without Python.
+
+To check a copy yourself, run this from the repository root with Python 3.9 or later.
+
+```bash
+python -IB tools/check.py --lang en
+```
+
+The offline, read-only script flags broken links, empty files, missing index entries and gaps in handoff notes. Still open the original to verify its contents and version. [Check one project and interpret the results](tools/README.en.md)
+
 ## Everyday requests
 
 These examples assume the corresponding work and recording permissions are in place.
@@ -239,10 +257,10 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The [v1.1.0 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.1.0) adds [three field reports in English and Chinese](#what-we-tested). If you use v1.0.2, you can read them online. To include them in your copy, add `case-studies/` and merge the relevant edits to both READMEs and both AGENTS.md files so Dot skips the reports when checking for open work or resuming a task.
+The [v1.2.0 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.0) adds a [read-only health check](#workspace-health-check). To run the script yourself on v1.1.0, copy just `tools/`. For proactive team checks, also merge the relevant sections of the READMEs, AGENTS.md files, setup, delegation and recorder guides in both languages. Earlier copies can optionally add the [three bilingual field reports](#what-we-tested) from `case-studies/`.
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
 ## License
 
-Dot Framework is an independent community project. Its original documentation, instructions and blank templates use [CC BY 4.0](LICENSE). Work you add remains subject to its owners’ rights.
+Dot Framework is an independent community project. Its original documentation, instructions, blank templates and check scripts use [CC BY 4.0](LICENSE). Work you add remains subject to its owners’ rights.
