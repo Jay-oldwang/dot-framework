@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [See a handoff](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [See a handoff](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [v1.0.2](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -237,7 +237,7 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The [v1.0.1 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.1) explains how to choose models and reasoning levels by role and adapt the template to another private cloud workspace. The revised introduction and podcast editor walkthrough are on the main branch. Choose **Code → Download ZIP** from the repository home page to get them.
+The [v1.0.2 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.2) includes both revised READMEs, a team workflow diagram and the [podcast editor handoff](examples/beta-launch.en.md). If you already use v1.0.1, you can merge the README changes and add the two new example files without reconfiguring Dot.
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 

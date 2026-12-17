@@ -1,6 +1,6 @@
 # Dot Framework
 
-**简体中文** · [English](README.en.md)　|　[快速开始](#开始使用) · [看一次完整交接](examples/beta-launch.zh-CN.md) · [自定义配置](#按你的习惯调整) · [岗位指南](#按角色阅读)
+**简体中文** · [English](README.en.md)　|　[快速开始](#开始使用) · [看一次完整交接](examples/beta-launch.zh-CN.md) · [自定义配置](#按你的习惯调整) · [岗位指南](#按角色阅读) · [v1.0.2](#更新已有副本)
 
 **用 ChatGPT Dot 组建 AI 团队，换了人也能接着做。**
 
@@ -226,7 +226,7 @@ flowchart LR
 
 ## 更新已有副本
 
-最近的[正式版 v1.0.1](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.1) 包含按岗位调整模型和思考档位的方法，以及其他私有云端的接入说明。新版首页和播客剪辑工具的交接示例在主分支，可从仓库首页选择 **Code → Download ZIP** 获取。
+[正式版 v1.0.2](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.2) 包含新版中英文首页、团队分工图和[播客剪辑工具的交接示例](examples/beta-launch.zh-CN.md)。如果你已经在用 v1.0.1，合并两份 README 的改动并添加两份新示例即可，无需重新配置 Dot。
 
 更新前记下私有工作库的当前版本，按需对照并合并规则和空白模板。保留工作记录、成果、账号约定、项目和个人指令。不要用整套新模板覆盖私库，也不要向公开库提交私有改动。更新后从原入口试取一份旧稿，并核对限制仍然有效。
 
