@@ -12,13 +12,25 @@ Track each state separately, including messages never forwarded, messages sent w
 At setup, check existing requirements and suggest a configuration. Save preferences for future conversations only after user confirmation and permission to record. Examples and blank fields grant no authority.
 
 - **Start with solo work.** For a single account, suggest “Personal” as a label. The user decides what Dot may retain routinely, what is limited to a single task and who may read it. Within that scope, save the work and full deliverables. Update follow-ups only if something remains to do. Lookups require no write access.
-- **Configure a team when needed.** Dot recommends channels, models and quotas actually available to the current account. The lead and recorder use the same designated model at the agreed high reasoning level. The lead chooses the reasoning level for each temporary agent’s task. List unverified capabilities separately. Never switch services or consume unapproved quota automatically.
+- **Configure a team when needed.** Dot recommends channels, models and quotas actually available to the current account. The suggested setup uses one advanced model at a high reasoning level for both roles. The lead chooses the level for each temporary assignment. Follow any role-specific settings the user confirms. List unverified capabilities separately. Never switch services or consume unapproved quota automatically.
+
+### Customize the team
+
+The original team specified GPT-6.3 Astra with Ultra reasoning for the lead and recorder. The lead chose reasoning levels for temporary agents on the same model. This is one example. Choose different settings by role or start with Dot alone. Check available options and resolve conflicts with existing instructions first. Edit the [model preferences](rules.md#models-and-usage-limits) and [custom instructions](../custom-instructions.md) in your private copy or ask Dot to preview changes.
+
+```text
+For the lead, use [model and reasoning level]. For the recorder, use [model and reasoning level].
+Temporary agents use [model]. Let the lead choose their reasoning levels. Approved channels and quotas are [limits].
+Check availability. Show me the changes needed in both the workspace preferences and this Dot’s custom instructions.
+Preserve my other requirements. Flag conflicts and unavailable options.
+Preview only. Wait for my confirmation before saving. Do not delegate.
+```
 
 ### Confirmed preferences
 
 Record only confirmed items that may be retained. Include the account and scope. Reuse settings until they change.
 
-- Routine recording and sharing permissions, confidential material and writable directories
+- Private workspace location, writable directories, revision tracking, recording and sharing permissions, and confidentiality requirements
 - Approved team channels, models and reasoning levels under [role and quota rules](rules.md#models-and-usage-limits)
 - Usage limits, account-specific exceptions and expiration dates
 - Offer a time zone at setup. State the default of Beijing time (UTC+08:00) if none is chosen. Keep the existing workspace zone until a change and its effective time are confirmed. Preserve historical zones. Show the zone and record times to the minute.

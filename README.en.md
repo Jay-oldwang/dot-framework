@@ -1,16 +1,75 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[v1.0](#updating-a-private-copy) · [CC BY 4.0](LICENSE)　|　[Get started](#get-started) · [Book club example](examples/book-club.en.md) · [Role guides](#role-guides)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Customize](#make-it-your-own) · [Sample handoff](examples/book-club.en.md) · [Role guides](#role-guides) · [v1.0](#updating-a-private-copy) · [CC BY 4.0](LICENSE)
 
-**“Can you open the draft we worked on last week and shorten the first paragraph?”**
+**Give your AI team a shared memory of its work. Pick up where you left off, even in a new chat or with a different team.**
 
-Dot Framework gives ChatGPT Dot and its team a place to find that draft, see why it changed and check what still needs your approval. It’s a set of Markdown instructions, logs and templates for a private GitHub repository. There’s no code to install or server to run.
+> “Pick up yesterday’s book club plan. The projector costs another 24 yuan. Still no booking.”
 
-Dot handles routine requests. For specialist work, a lead directs research and reviews the result. One recorder keeps the decisions, work history and versions together so a new team can pick up the task. You can start with Dot alone.
+## Why we built this
+
+Where’s yesterday’s draft? Was the room priced for two hours or three? Does the extra 24 yuan change the recommendation?
+
+An agent may leave a draft in a temporary folder and the reason for a correction buried in another chat. By the next morning, changing one line can mean explaining the whole job again.
+
+Dot Framework helps your team keep **complete drafts, the reasons behind decisions and open tasks** in a private workspace you control. A new teammate can see what changed, why it changed and which actions are still on hold.
+
+Dot Framework is a set of Markdown instructions, workflows and templates for ChatGPT Dot and agent teams. You can start with Dot alone. There’s no code to install or server to run.
+
+## What you can do
+
+| Ask in your own words | How the team responds |
+| --- | --- |
+| “Revise the last draft.” | Dot finds the task and original, handles simple edits and keeps both versions when authorized. |
+| “Compare three options and recommend one.” | A specialist lead weighs the options, assigns help as needed and reviews the result. One recorder tracks contributions, evidence, failed attempts and corrections, then saves each full draft. |
+| “What still needs my decision?” | Dot checks the desk and projects, distinguishing pending reviews, approvals and work on hold. |
+| “Have a new team take over.” | Authorized successors check access, outstanding actions and whether the previous writer has stopped. The new lead checks where work stopped. The new recorder checks what was saved and what’s missing. |
+
+## How the team works
+
+```mermaid
+flowchart TD
+    U["You"] --> D["Dot · Intake and delivery"]
+    D -->|Routine request| S["Solo work"]
+    D -->|Specialist task| L["Lead · Decisions and review"]
+    L -->|Assign as needed| A["Temporary agents"]
+    L -->|Appoint| R["One recorder"]
+    A -->|Deliverable| L
+    A -->|Same deliverable| R
+    S --> W[("Your private workspace")]
+    R -->|Save and verify each round| W
+    W --> N["An authorized successor picks up the work"]
+```
+
+### Back to the projector fee
+
+In the [fictional book club example](examples/book-club.en.md), the new team opens yesterday’s review copy. The recorder had verified that the room was needed for two hours. The earlier calculation used three by mistake. The team keeps the corrected estimate of 324 yuan and adds only the projector fee.
+
+> **The total is now 348 yuan, with 12 to spare.** We still recommend the community room. If extra charges exceed 12 yuan, switch to an online meeting. Both drafts are saved. We’re waiting for your decision and haven’t booked anything.
+
+### What we tested
+
+These observations come from the original team’s daily work and controlled tests.
+
+| Scenario | What happened |
+| --- | --- |
+| Teamwork | Dot appointed a specialist lead who delegated as needed. The recorder logged work in stages, reopened the files and checked the version sent for review. |
+| Cross-account handoff | A second authorized account retrieved a review draft and open decisions, then revised it. The first account resumed from the same record. |
+| Interrupted work | In controlled tests a lead resumed an interrupted recorder. When both roles were replaced, the new team picked up the work from existing records. |
+
+Someone had to initiate and check recovery. Each account needs its own access. Unsaved material cannot be recovered from the workspace. **Unattended operation, automatic recovery after an unexpected failure and first-time setup of this public template on a fresh account remain unverified.**
+
+## Make it your own
+
+Edit the instructions and rules in your private copy, or [ask Dot to preview the changes](en/01-guide/accounts.md#customize-the-team). Keep the conventions that fit your work.
+
+- **Models and reasoning.** Our original team specified **GPT-6.3 Astra / Ultra** for the lead and recorder. Temporary agents used the same model, with reasoning levels chosen by the lead for each task. [Choose settings by role](en/01-guide/rules.md#models-and-usage-limits) based on availability, budget and needs. The template grants no permission to run models or spend credits.
+- **Responsibilities and records.** Ask Dot to relay only or handle routine requests independently. In your [custom instructions](en/custom-instructions.md), specify what to record, who may read it and when to wait for approval.
+- **Storage.** The walkthrough uses a private GitHub repository. You can adapt the framework for [another private cloud workspace](#use-another-cloud-service). Check that Dot can read, save and retrieve files there.
 
 ## Get started
 
-You need access to Dot and a private GitHub repository. Read access lets you retrieve previous work. Verify writes before relying on automatic saving. Team features can wait.
+These three steps use GitHub. Using a private drive or team document space? [Skip to cloud setup](#use-another-cloud-service). Check reading and saving first. Try teamwork when you need it.
 
 1. **Make a private copy.** Open the [public template](https://github.com/Jay-oldwang/dot-framework), select **Use this template → Create a new repository** and choose **Private**. Reuse an existing private copy if you have one. **Continue in the English README in your own repository.** Check the owner, repository name and Private label. Work log links open in the repository you are viewing. Keep real work out of the public template and its issues. [GitHub instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 2. **Connect GitHub.** In ChatGPT, open **Settings → Plugins → GitHub** if available and limit access to your copy where possible. The [standard GitHub connection](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) supports reading. To save automatically, Dot needs a separately authorized way to write and reopen files. You can also [save manually](#if-you-only-have-read-access).
@@ -43,6 +102,24 @@ If needed, merge and check the text manually in this Dot’s settings where supp
 
 **Choose one place to keep records.** For a new English workspace use [en/](en/AGENTS.md) for rules, logs, templates and project folders. The Chinese edition starts at the repository root. Keep all accounts on the same set of records. If you already have work in one edition, continue there and ask for replies in your preferred language. Changing languages never requires a second log or a migration.
 
+## Use another cloud service
+
+Already using GitHub? [Try saving and resuming a draft](#try-saving-and-resuming-a-draft). To use a private drive or team document space, skip the GitHub connection steps above.
+
+1. On the [public template](https://github.com/Jay-oldwang/dot-framework), choose **Code → Download ZIP**. Extract the files and keep the folder structure in a space restricted to authorized readers. Keep existing files intact and verify the new location before switching. Write to only one location at a time.
+2. Give Dot a folder location through an approved connection and check access with the prompt below. Keep credentials out of chat and public sharing off. Verify that Dot can open the uploaded files.
+3. Try the fictional task below. Save, reopen and retrieve it in a fresh chat. Use [cloud revisions or separate versioned files](en/01-guide/saving.md#using-another-storage-service) in place of commit IDs. Check recorder write access and successor read access separately before using a team. With read-only access, save manually.
+
+```text
+My private workspace is [cloud folder URL or connected path]. Check ownership, sharing and access in read-only mode.
+Stop and explain if you cannot verify privacy. Reply in English.
+Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/rules.md and en/custom-instructions.md.
+Keep existing work in place. Which files could you open? How are versions identified?
+Flag any links or permissions that need adjustment. Preview short instructions using this location.
+Keep existing requirements. Follow the first connection guide to confirm my account label, time zone and sharing scope.
+Do not change settings, write files, move data or delegate.
+```
+
 ## Try saving and resuming a draft
 
 Confirm the account label and time zone for this test. You can try it without saving persistent instructions. The prompt authorizes only this fictional example. If you know you only have read access, use the manual save option.
@@ -51,27 +128,27 @@ Confirm the account label and time zone for this test. You can try it without sa
 Draft a book club invitation for 12 people this Saturday at 3 pm. The venue is undecided.
 Work on your own. For this test only, save the work notes and full draft
 in the private workspace we just confirmed. Reopen the draft from the work log
-and give me a link to the saved version. Do not delegate or send the invitation.
+and give me a link or path to the saved version. Do not delegate or send the invitation.
 If you cannot save, explain why and give me the complete entry and draft in one Markdown block
 for manual saving. Do not switch accounts or services.
 ```
 
-Open the link and check the full draft in your private copy. If you [save manually](#if-you-only-have-read-access), commit it first. In a fresh conversation with the same Dot, send only this question without pasting the previous chat.
+If needed, [save the draft manually](#if-you-only-have-read-access). Open the saved file in your private workspace and check the full text. In a fresh conversation with the same Dot, send only this question without pasting the previous chat.
 
 ```text
 Where did we leave the book club invitation? Find the saved draft,
-link to it and tell me what is still undecided. Read only. Do not edit or send it.
+give me its link or path and tell me what is still undecided. Read only. Do not edit or send it.
 ```
 
-**Check the result.** Open the private link and compare the same revision and text, including 12 people, Saturday at 3 pm and the undecided venue. If you supplied the URL again, you verified retrieval with a hint. A manual commit tests reading only. Verify automatic saving, unprompted retrieval, teamwork and cross-account handoffs separately.
+**Check the result.** Follow the link or path and compare the same revision and text, including 12 people, Saturday at 3 pm and the undecided venue. If you supplied the URL again, you verified retrieval with a hint. A manual save tests reading only. Verify automatic saving, unprompted retrieval, teamwork and cross-account handoffs separately.
 
 ### If you only have read access
 
-From **your private repository**, open `en/02-desk/work-log.md`. Under **Log Entries**, keep prior entries and add the date, time zone, request, decisions, full draft and open question from Dot. Commit the edit and try retrieval. If your work already lives in the Chinese edition, use its existing log. If a write may already have succeeded, check the latest commit before adding a duplicate.
+From **your private workspace**, open `en/02-desk/work-log.md`. Under **Log Entries**, keep prior entries and add the date, time zone, request, decisions, full draft and open question from Dot. Save the edit and try retrieval. If your work already lives in the Chinese edition, use its existing log. If a write may already have succeeded, check the latest version before adding a duplicate.
 
 | What happened | What to check |
 | --- | --- |
-| Dot cannot see the private repository | Check the linked GitHub account and selected repositories. Keep it private. Never paste a token into chat. |
+| Dot cannot see the private workspace | Check the connected account and which folders or repositories it can access. Keep it private. Never paste a token into chat. |
 | Dot can read but cannot save | Keep your original, use the manual steps above if appropriate and verify any new write method separately. |
 | Solo saves work but team capabilities are unknown | Continue solo tasks within scope. Check delegation, both recipients, recorder write access, models and quotas before relying on a team. |
 
@@ -154,7 +231,7 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-This template is **v1.0**. Review the [release notes](https://github.com/Jay-oldwang/dot-framework/releases). Record the current private commit and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
+The latest stable release is **v1.0**. The main branch also includes later documentation updates. Review the [release notes](https://github.com/Jay-oldwang/dot-framework/releases). Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
 ## License
 

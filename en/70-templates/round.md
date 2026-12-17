@@ -14,7 +14,7 @@ Formal projects and [temporary team tasks](/en/03-team-tasks/README.md) use this
 
 - Current recorder, writable scope, basis and effective time of handoff, and the last path, version, and coverage area read back.
 - What materials were received from whom, follow-up status, comparison and save version, and what has been received but not saved, not received, is unclear in transit, or has not had its original preserved. Identify whom the next person should contact first and what to verify.
-- When roles change, attach evidence that the previous person has stopped writing and has no pending submission awaiting effect. Freeze conflicting writes if evidence is unavailable. Give the lead the commit ID after reopening the saved record, and include it next time only if there is a substantive change.
+- When roles change, attach evidence that the previous person has stopped writing and has no pending submission awaiting effect. Freeze conflicting writes if evidence is unavailable. Give the lead the commit ID or a retrievable version reference after reopening the saved record, and include it next time only if there is a substantive change.
 
 ## Process and evidence
 
