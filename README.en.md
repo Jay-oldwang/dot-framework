@@ -1,51 +1,57 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Customize](#make-it-your-own) · [Sample handoff](examples/book-club.en.md) · [Role guides](#role-guides) · [v1.0.1](#updating-a-private-copy) · [CC BY 4.0](LICENSE)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [See a handoff](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides)
 
-**Give your AI team a shared memory of its work. Pick up where you left off, even in a new chat or with a different team.**
+**Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
-> “Pick up yesterday’s book club plan. The projector costs another 24 yuan. Still no booking.”
+You spent three days refining a plan with an AI team. On day four, the agent that wrote the draft has finished, and the file is on a temporary machine. You want to change one line. First you have to dig through chat, find the version you approved and explain why you dropped the other idea.
 
-## Why we built this
+Dot Framework keeps the work in a private workspace you control. **Dot handles routine requests, a specialist lead directs complex assignments, and a recorder saves the work history and complete drafts each round.** The next time you say “Pick up where we left off,” an authorized replacement can find the original, see which decisions still stand and tell you what needs your approval.
 
-Where’s yesterday’s draft? Was the room priced for two hours or three? Does the extra 24 yuan change the recommendation?
+The framework consists of Markdown instructions and templates for ChatGPT Dot. No coding or server setup is required. [Try it with Dot alone](#try-saving-and-resuming-a-draft) · [See how a team works](#how-the-team-works)
 
-An agent may leave a draft in a temporary folder and the reason for a correction buried in another chat. By the next morning, changing one line can mean explaining the whole job again.
+## Which draft should a new team edit?
 
-Dot Framework helps your team keep **complete drafts, the reasons behind decisions and open tasks** in a private workspace you control. A new teammate can see what changed, why it changed and which actions are still on hold.
+**Fictional handoff**　You’re inviting people to try a podcast editor. Two days later the original lead and recorder have finished. You switch to another account authorized to take over and send one message.
 
-Dot Framework is a set of Markdown instructions, workflows and templates for ChatGPT Dot and agent teams. You can start with Dot alone. There’s no code to install or server to run.
+> Windows is slipping by two weeks. Update the beta invitation using the version I approved last time. Hold off on sending it.
 
-## What you can do
+The team finds two drafts. **The most recent file would lead them straight to the wrong claim.**
 
-| Ask in your own words | How the team responds |
+| What the team opens | What the record says |
 | --- | --- |
-| “Revise the last draft.” | Dot finds the task and original, handles simple edits and keeps both versions when authorized. |
-| “Compare three options and recommend one.” | A specialist lead weighs the options, assigns help as needed and reviews the result. One recorder tracks contributions, evidence, failed attempts and corrections, then saves each full draft. |
-| “What still needs my decision?” | Dot checks the desk and projects, distinguishing pending reviews, approvals and work on hold. |
-| “Have a new team take over.” | Authorized successors check access, outstanding actions and whether the previous writer has stopped. The new lead checks where work stopped. The new recorder checks what was saved and what’s missing. |
+| [v0.1 · Select text to cut the matching audio](examples/beta-launch.en.md#v01) | You approved the wording. Sending still needs your permission. |
+| [v0.2 · Fix every slip in one click](examples/beta-launch.en.md#v02) | A later alternative. The [product notes](examples/beta-launch.en.md#feature-check) only confirm that users can delete a selected clip. The team dropped the one-click claim. |
+
+The new lead checks which draft you actually received and starts from v0.1. The new recorder verifies both originals, saves the revision and checks it word for word against the copy Dot delivers to you.
+
+> **[v0.3 · Revised invitation for review](examples/beta-launch.en.md#v03)**
+>
+> Recorded an hour of audio and want to cut one flub? Select the sentence in the transcript, listen back and delete it. The matching audio goes with it.
+>
+> Mac users are invited to try the beta first. We expect Windows access to follow two weeks later.
+
+The new team never saw the original conversation. Compare the drafts and you’ll find the opening preserved word for word. Only the schedule changed. The invitation awaits your review and hasn’t gone out.
+
+[Follow the fictional handoff through two rounds and three full drafts →](examples/beta-launch.en.md)
 
 ## How the team works
 
 ```mermaid
-flowchart TD
-    U["You"] --> D["Dot · Intake and delivery"]
-    D -->|Routine request| S["Solo work"]
-    D -->|Specialist task| L["Lead · Decisions and review"]
-    L -->|Assign as needed| A["Temporary agents"]
-    L -->|Appoint| R["One recorder"]
-    A -->|Deliverable| L
-    A -->|Same deliverable| R
-    S --> W[("Your private workspace")]
-    R -->|Save and verify each round| W
-    W --> N["An authorized successor picks up the work"]
+flowchart LR
+    D["Dot"] -->|Routine| S["Solo work"]
+    D -->|Specialist| L["Lead and agents"]
+    L -->|Work and files| R["Recorder"]
+    S -->|Save| W[("Private workspace")]
+    R -->|Save and check| W
+    W --> N["Next session"]
 ```
 
-### Back to the projector fee
+- **Dot takes your request.** It handles routine tasks and tracks any follow-up it owes you. For specialist work it passes your words, materials and permissions to the lead. Say “relay only” to keep Dot out of research and drafting.
+- **The lead owns the result.** The lead decides how to approach the task, assigns temporary agents as needed and reviews the exact version for delivery. Each agent sends the same work directly to both the lead and the recorder.
+- **The recorder prepares the handoff.** One recorder per active task tracks contributions, decisions and failed attempts, saves full drafts and reopens them to verify the contents. Each handoff answers two questions. **Where did the work stop? Which files were saved?**
 
-In the [fictional book club example](examples/book-club.en.md), the new team opens yesterday’s review copy. The recorder had verified that the room was needed for two hours. The earlier calculation used three by mistake. The team keeps the corrected estimate of 324 yuan and adds only the projector fee.
-
-> **The total is now 348 yuan, with 12 to spare.** We still recommend the community room. If extra charges exceed 12 yuan, switch to an online meeting. Both drafts are saved. We’re waiting for your decision and haven’t booked anything.
+Prefer a smaller example? The [book club walkthrough](examples/book-club.en.md) shows how a team revises a budget while keeping a booking on hold.
 
 ### What we tested
 
@@ -231,7 +237,7 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-This template is **v1.0.1**. See the [release notes](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.1). This update expands the team handoff example and explains how to choose models and reasoning levels by role and adapt the template to another private cloud workspace.
+The [v1.0.1 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.1) explains how to choose models and reasoning levels by role and adapt the template to another private cloud workspace. The revised introduction and podcast editor walkthrough are on the main branch. Choose **Code → Download ZIP** from the repository home page to get them.
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
