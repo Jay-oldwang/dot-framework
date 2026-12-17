@@ -1,4 +1,8 @@
-# Dot 工作库入口
+# Dot Framework · 工作库入口
+
+**English** · Start with [the English agent guide](en/AGENTS.md) and [setup](README.en.md#get-started). Use one set of records across accounts. Keep existing work in its original location when switching languages.
+
+中文工作区使用根目录。新建英文工作区使用 `en/`。先核对当前使用的目录，已有工作始终沿原处接续。仅更换回答语言不新建记录、项目或编号。
 
 [Dot 工作台](02-Dot工作台/Dot工作台.md) · [项目总览](01-开始这里/项目索引.md) · [长期规则](01-开始这里/长期规则.md) · [交接与恢复](01-开始这里/接续与验收.md)
 

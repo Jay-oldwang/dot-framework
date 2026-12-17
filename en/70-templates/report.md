@@ -1,0 +1,9 @@
+# Temporary task report
+
+This page is for team tasks approved for recordkeeping. The lead assigns the task and recipients under the [assignment rules](../01-guide/delegation.md#temporary-assignments). The temporary agent writes an original report, sends it separately to the lead and recorder, and confirms both received it.
+
+> [Parent item / task / event ID · who · date, time zone, and time to the minute] Version used, work performed, reasons, failures or adjustments, results, unverified items, and next step. Attach the actual text, file, or [retrievable fixed version](../01-guide/saving.md#save-and-verify-deliverables).
+
+For short tasks, you can combine the report and delivery. Send long tasks in sections, and report key decisions, failures, changes, and milestone deliverables promptly. If event, report, and verification times differ, state them separately. When following up, use the same ID and version and resend only to the person who missed it. If direct delivery is impossible, an authorized member who can reach both recipients may forward the original text or a fixed link. Ordinary progress only needs acknowledgment. If you hold the sole original or evidence that cannot be recreated, preserve its source and wait for the recorder to open and verify the file. The handoff is complete once the recorder confirms retrieval directly or through the lead. Report any gap immediately if preservation is impossible, and follow the [blocked handoff procedure](../01-guide/handoffs.md#minimal-handoff-when-saving-is-blocked).
+
+The lead decides whether the result passes. The sole recorder follows up on missing items, removes duplicates, saves the history and original files, and reads them back. Temporary agents are done once the handoff is complete. They do not need to write project records or personal handoff materials.
