@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.0](#updating-a-private-copy)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.1](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -57,13 +57,14 @@ Prefer a smaller example? The [book club walkthrough](examples/book-club.en.md) 
 
 ### What we tested
 
-These three reports cover the maintainer’s own work and controlled exercises with an earlier version of the workspace. They draw on records and debriefs from the time. We omitted identities, identifying business details and source files. We keep these reports separate from the fictional walkthrough above and make no claim of external adoption.
+The first three reports cover the maintainer’s own work and controlled exercises in an earlier workspace. The fourth follows a test of the public template and a bug reproduced and fixed using synthetic data. All four omit identities and identifiable business details. They are separate from the fictional walkthrough above and make no claim of external adoption.
 
 | Field report | What the team found |
 | --- | --- |
 | [Two accounts, five drafts. Which one should the next team edit?](case-studies/cross-account.en.md) | A second account verified the review copy, raised four questions and revised the plan with permission. The first account retrieved the revision and continued the same task. |
 | [Both roles changed. How did the team verify the previous draft?](case-studies/team-replacement.en.md) | A comparison confirmed that the old draft survived intact. In a separate interruption drill, the last recorded check was one version behind the saved text. |
 | [The recorder’s run had ended. Was the research still moving?](case-studies/recorder-resumption.en.md) | The lead had resumed the recorder twice before the user checked in. The team could retrieve the full review copy but only a summary of the partial draft. |
+| [Both links worked. Why did the team open the wrong draft?](case-studies/current-round.en.md) | Dot found that links to an old round could pass the check. We recreated two rounds and compared three missed cases before and after the fix. |
 
 Someone had to initiate and check recovery. Each account needs its own access. Unsaved material cannot be recovered from the workspace. **Unattended operation, automatic recovery after an unexpected failure and first-time setup of this public template on a fresh account remain unverified.**
 
@@ -192,7 +193,7 @@ To check a copy yourself, run this from the repository root with Python 3.9 or l
 python -IB tools/check.py --lang en
 ```
 
-The offline, read-only script flags broken links, empty files, missing index entries and gaps in handoff notes. Still open the original to verify its contents and version. [Check one project and interpret the results](tools/README.en.md)
+The offline, read-only script checks links, empty files, index entries and handoff notes. For project folders it checks the listed active rounds against both checkpoint links and flags unclear or history-only entries for review. Still open the original to verify its contents and version. [Check one project and interpret the results](tools/README.en.md)
 
 ## Everyday requests
 
@@ -257,7 +258,7 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The [v1.2.0 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.0) adds a [read-only health check](#workspace-health-check). To run the script yourself on v1.1.0, copy just `tools/`. For proactive team checks, also merge the relevant sections of the READMEs, AGENTS.md files, setup, delegation and recorder guides in both languages. Earlier copies can optionally add the [three bilingual field reports](#what-we-tested) from `case-studies/`.
+The [v1.2.1 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.1) fixes a [check that let outdated links pass](case-studies/current-round.en.md). To upgrade from v1.2.0, update `tools/` and compare active round IDs and both checkpoint links with the [project home template](en/70-templates/project.md#current-work). Merge the overview, template, recorder guide and fourth field report in both languages as needed. Preserve historical records. Earlier copies can also use the [health check guide](#workspace-health-check) and [four field reports](#what-we-tested).
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 

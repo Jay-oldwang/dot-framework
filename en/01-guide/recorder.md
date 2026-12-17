@@ -40,7 +40,7 @@ Record all authorized team work from intake onward. For work not yet formalized 
 
 ## Saving and confirming receipt
 
-Check the item folder at handoff and the current log before important deliveries. Run a [scoped health check](../../tools/README.en.md) with permission, a trusted script and a readable current copy. Otherwise check manually. Tell the lead which revision you checked, what you found and what remains unknown. Even with no findings, reopen deliverables through the normal entry point and verify their contents and version. The check leaves records unchanged.
+At handoff, check the item folder. For a formal project, verify each round ID and both checkpoint links under “Current work” on the home page. If only historical links remain or the active round is unclear, consult the latest decisions and original files. Never guess by number. Check the current log before important deliveries. Run a [scoped health check](../../tools/README.en.md) with permission, a trusted script and a readable current copy. Otherwise check manually. Tell the lead which revision you checked, what you found and what remains unknown. Even with no findings, reopen deliverables through the normal entry point and verify their contents and version. The check leaves records unchanged.
 
 | Milestone | Recorder action |
 | --- | --- |

@@ -33,6 +33,8 @@ MESSAGES = {
     "MISSING_LOG": ("缺少团队工作记录", "Missing team log"),
     "NOT_INDEXED": ("索引未链接此事项，请核对", "Check for a missing index entry"),
     "NO_ROUND_LINK": ("主页未同时链接同一轮的两个停点", "Link both checkpoints of the same round from the home page"),
+    "ROUND_UNCLEAR": ("无法确定有效轮次，请人工核对", "Verify the active round manually"),
+    "ROUND_MISMATCH": ("当前轮次与链接或停点状态不符", "Active round conflicts with links or checkpoint status"),
     "CHECKPOINT": ("交接信息缺失或留空", "Missing or blank handoff information"),
     "BROKEN_LINK": ("找不到本地目标", "Local target missing"),
     "MISSING_ANCHOR": ("未找到对应章节", "Heading not found"),
@@ -43,6 +45,9 @@ MESSAGES = {
 # Inline links and images, including angle brackets, spaces and one nested pair.
 LINK = re.compile(r'(?<!\\)\[[^\]\n]*\]\(\s*(<[^>\n]*>|(?:[^()\n]|\([^()\n]*\))*)\)')
 HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.+?)\s*$")
+ROUND_ID = re.compile(r"(?<![a-z0-9])R\d{3,}(?!\d)", re.I)
+CURRENT = re.compile(r"^(?:当前工作|当前轮次|有效轮次|current work|active rounds?|current rounds?)$", re.I)
+HISTORY = re.compile(r"^(?:历史|往期|归档|history\b|archive[d]?\b|past rounds?\b)", re.I)
 FIELDS = re.compile(
     r"^(进度(?:与判断)?|当前进度|下一步|记录位置|保存位置|最后回读|已保存到|"
     r"progress|next steps?|last saved|last verified|saved at)\s*[：:]\s*(.*)$", re.I
@@ -146,6 +151,55 @@ def blank(text):
 
 def checkpoint_names(english):
     return ("Project checkpoint", "Recorder checkpoint") if english else ("项目停点", "记录员停点")
+
+
+def round_rows(lines, single):
+    """Separate current entries from history. Accept unsectioned single-round pages."""
+    section = 0
+    history = 0
+    structured = any(re.match(r"^ {0,3}#{2,6}\s+", s) for _, s in lines)
+    for number, line in lines:
+        heading = HEADING.match(line)
+        if heading:
+            level, title = len(heading[1]), heading[2].strip(" *")
+            if level <= history:
+                history = 0
+            if level <= section:
+                section = 0
+            if not history and HISTORY.match(title):
+                history = level
+            if not history and CURRENT.match(title):
+                section = level
+        if history or HISTORY.match(line.lstrip(" -*|_")):
+            yield number, line, True
+            continue
+        if section or (single and not structured) or re.search(
+            r"^(?:(?:当前(?:有效)?|有效)轮次|(?:active|current) round\b)", line.lstrip(" -*|_"), re.I
+        ):
+            yield number, line, False
+
+
+def round_states(lines, english):
+    """Read explicit status cues only in the project checkpoint, never the process history."""
+    level = 0
+    states = set()
+    for _, line in lines:
+        h = HEADING.match(line)
+        if h:
+            if level and len(h[1]) <= level:
+                break
+            if h[2].strip(" *").casefold() == checkpoint_names(english)[0].casefold():
+                level = len(h[1])
+        elif level:
+            value = re.sub(r"^(?:轮次状态|本轮状态|状态|round status|status)\s*[：:]\s*", "",
+                           line.lower().replace("*", "").strip(" -+\t"))
+            value = re.sub(r"^r\d{3,}\s*[：:·-]?\s*", "", value)
+            if re.match(r"^(?:本轮)?(?:已结束|已结案|已完结|已归档|已被替代|已由\s*r\d+\s*接替)|"
+                        r"^(?:this round is )?(?:closed|archived|superseded|ended)\b", value):
+                states.add("closed")
+            if re.match(r"^当前(?:送审轮|有效轮次|轮次|[。 ，,]|$)|^(?:active|current)(?: round)?(?:[.,]|$)", value):
+                states.add("active")
+    return states
 
 
 def checkpoints(lines, english):
@@ -282,6 +336,81 @@ class Check:
         except (ValueError, OSError):
             return None
 
+    def check_rounds(self, home, records, english):
+        try:
+            if regular(records) != "dir":
+                self.report("UNREADABLE", records)
+                return
+            entries = list(records.iterdir())
+        except FileNotFoundError:
+            entries = []  # A project may exist before its first round.
+        rounds = {}
+        for path in entries:
+            match = ROUND_ID.match(path.name)
+            if match and path.suffix.lower() == ".md" and regular(path) == "file":
+                rounds.setdefault(match[0].upper(), []).append(path)
+        rows = round_rows(self.read(home) or [], sum(map(len, rounds.values())) == 1)
+        wanted = {name.lower().replace(" ", "-") for name in checkpoint_names(english)}
+        declared, targets = {}, {}
+        historical, item = set(), set()
+        inactive = False
+        for number, line, history in rows:
+            if history:
+                for _, dest, _ in links([(number, line)]):
+                    path = self.reference(home, dest)
+                    if path and path.parent == records and ROUND_ID.match(path.name):
+                        historical.add(path)
+                item = set()
+                continue
+            # Keep visible IDs, including labels, separate from the paths they point at.
+            label = LINK.sub(lambda m: m[0].split("](", 1)[0], line).strip(" -*_\t")
+            if re.match(r"^(?:无当前轮次|暂无有效轮次|项目已结案|no active rounds?\b|project closed\b)", label, re.I):
+                inactive = True
+            ids = {v.upper() for v in ROUND_ID.findall(label)}
+            if HEADING.match(line) or ids:
+                item = ids
+            if len(ids) > 1:
+                self.report("ROUND_UNCLEAR", home, number, " / ".join(sorted(ids)))
+            for rid in ids:
+                declared.setdefault(rid, number)
+            for _, dest, anchor in links([(number, line)]):
+                path = self.reference(home, dest)
+                if not path or path.parent != records or anchor not in wanted:
+                    continue
+                match = ROUND_ID.match(path.name)
+                if not match:
+                    continue
+                rid = match[0].upper()
+                if item and rid not in item:
+                    self.report("ROUND_MISMATCH", home, number, " / ".join(sorted(item | {rid})))
+                targets.setdefault(path, set()).add(anchor)
+
+        linked = {ROUND_ID.match(p.name)[0].upper() for p in targets}
+        active = set()
+        for rid, paths in rounds.items():
+            if len(paths) > 1:
+                self.report("ROUND_UNCLEAR", home, detail=rid)
+                continue
+            try:
+                states = round_states(self.read(paths[0]) or [], english)
+            except (OSError, UnicodeError):
+                self.report("UNREADABLE", paths[0])
+                continue
+            if "active" in states and paths[0] not in historical:
+                active.add(rid)
+            if "closed" in states and (rid in declared or rid in linked or "active" in states):
+                self.report("ROUND_MISMATCH", home, declared.get(rid, 0), rid)
+        if not (linked or declared or active) and (inactive or not rounds):
+            return
+        unexpected = linked.difference(declared)
+        if declared and unexpected:
+            self.report("ROUND_MISMATCH", home, detail=" / ".join(sorted(unexpected)))
+        if inactive or (not declared and not active and (not linked or len(rounds) > 1)):
+            self.report("ROUND_UNCLEAR", home)
+        for rid in sorted(set(declared) | active | linked):
+            if not any(wanted <= targets.get(path, set()) for path in rounds.get(rid, [])):
+                self.report("NO_ROUND_LINK", home, declared.get(rid, 0), rid)
+
     def directory(self, folder):
         for prefix, index, tasks, log, rounds in LAYOUTS:
             base = self.root / prefix
@@ -290,23 +419,17 @@ class Check:
                     continue
                 home = folder / (folder.name[3:] + ".md")
                 if self.require(home, "MISSING_HOME"):
-                    records = folder / rounds
-                    try:
-                        if regular(records) == "dir":
-                            anchors = {p: set() for p in records.iterdir()
-                                       if re.match(r"R\d{3}.*\.md$", p.name, re.I) and regular(p) == "file"}
-                            for _, dst, fragment in links(self.read(home) or []):
-                                path = self.reference(home, dst)
-                                if path in anchors:
-                                    anchors[path].add(fragment)
-                            wanted = {s.lower().replace(" ", "-") for s in checkpoint_names(bool(prefix))}
-                            if anchors and not any(wanted <= pair for pair in anchors.values()):
-                                self.report("NO_ROUND_LINK", home)
-                    except FileNotFoundError:
-                        pass  # An unstarted project need not have any rounds.
-                    except (OSError, ValueError):
-                        self.report("UNREADABLE", folder)
+                    self.check_rounds(home, folder / rounds, bool(prefix))
                 self.indexed(base / index, folder, home)
+            elif (folder.parent.parent == base and re.match(r"^\d\d-.+", folder.parent.name)
+                  and folder.parent.name[:2] not in ("01", "02", "03", "70")):
+                # A subproject has a same-named home and its own round namespace.
+                home = folder / (folder.name + ".md")
+                try:
+                    if regular(home) == "file":
+                        self.check_rounds(home, folder / rounds, bool(prefix))
+                except FileNotFoundError:
+                    pass
             if folder.parent == base / tasks and re.match(r"^T\d{3}", folder.name):
                 self.require(folder / log, "MISSING_LOG")
                 self.indexed(folder.parent / "README.md", folder)

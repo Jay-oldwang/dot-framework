@@ -31,6 +31,20 @@ python -IB tools/check.py --lang en --scope "en/03-team-tasks/T001-book-club/wor
 
 By default, the checker covers both language trees in the workspace containing the script. `--lang en` only changes the report language. Add `--root "path/to/copy"` to check another copy using a trusted script. The `--scope` argument takes a directory or Markdown file relative to that root. Scanning a project folder checks its index entry. Scanning one file checks the file and its direct references only, skipping index membership. **Indexes and link targets may be outside the selected folder but inside the workspace.** You need permission to read them. If permissions are narrower, check only the permitted items manually.
 
+## Check the active round
+
+Scan the project folder or the whole workspace to check its home page. Scanning an individual log cannot tell you whether the home page points to it. In the [project home template](../en/70-templates/project.md#current-work), use one line per item. Replace the sample filename with your own.
+
+```markdown
+## Current work
+
+- Book selection · Active round R002 · [Project checkpoint](rounds/R002-selection.md#project-checkpoint) · [Recorder checkpoint](rounds/R002-selection.md#recorder-checkpoint)
+```
+
+Keep earlier links under “History and materials”. Before the first round, write “Not started”. After closing the project with no pending work, write “No active rounds” under “Current work”. Different items may have different active rounds. Update the links when rounds change and preserve the original drafts.
+
+The checker compares the declared round ID with both checkpoint targets and explicit project checkpoint states such as “Current round” or “Closed”. It still checks historical links for broken targets. If [an old round appears current](../case-studies/current-round.en.md) or the evidence is ambiguous, consult the latest decisions and delivered drafts. Never guess by the highest ID or file date.
+
 ## Read the results
 
 For example, `[BROKEN_LINK] en/05-book-club/book-club.md:12  Local target missing  en/05-book-club/deliverables/plan.md` points to line 12 of the project home page. Check whether the file was renamed, has yet to sync or is actually missing. Locate the matching original and get permission before fixing the link. Never create an empty file to silence the warning.
@@ -39,6 +53,8 @@ For example, `[BROKEN_LINK] en/05-book-club/book-club.md:12  Local target missin
 | --- | --- |
 | `MISSING_CORE`, `MISSING_HOME`, `MISSING_LOG` | Look for required template files, numbered project home pages and temporary team logs. Removing a language tree can trigger findings. |
 | `NOT_INDEXED`, `NO_ROUND_LINK` | Open the item from the index. Once rounds exist, link both the project and recorder checkpoints of the same round directly from the home page. Before that, verify the handoff notes manually. |
+| `ROUND_MISMATCH` | Check which round to resume. The listed round, linked files or checkpoint states disagree. |
+| `ROUND_UNCLEAR` | Review manually when only historical records remain, an ID is duplicated or the active entry is unclear. |
 | `CHECKPOINT` | Inspect both checkpoints in a standard team log. The checker detects missing headings, empty sections, some unfilled fields and some unchanged template instructions. |
 | `BROKEN_LINK`, `MISSING_ANCHOR` | Check local file paths and heading names. |
 | `EMPTY_FILE`, `UNREADABLE`, `SKIPPED` | Check file contents, UTF-8 encoding and read permissions. Look for paths outside the workspace, symbolic links or directory junctions. |
@@ -47,7 +63,7 @@ Exit code `0` means no findings in the checked scope, `1` means findings need re
 
 ## Limits
 
-The checker recognizes top-level numbered projects, initial temporary task logs and records such as `rounds/R001-topic.md` in the standard layout. It handles common inline Markdown links, images, headings and some HTML anchors. It ignores external links, hidden directories and fenced code examples. Check custom layouts, complex markup and renamed checkpoints manually. For non-Markdown attachments it only verifies that they open and contain data.
+Active-round matching covers numbered top-level projects and direct subprojects with same-named home pages. For temporary tasks, the checker checks index membership, the first log and checkpoints. Verify which round to resume manually. It recognizes records such as `rounds/R001-topic.md` in the standard layout. It handles common inline Markdown links, images, headings and some HTML anchors. It ignores external links, hidden directories and fenced code examples. Check custom layouts, complex markup and renamed checkpoints manually. For non-Markdown attachments it only verifies that they open and contain data.
 
 The checker cannot tell whether the remote version is current, the original is correct, a former writer has stopped or permission is valid. It cannot discover deliverables nobody recorded or linked. A clean result does not replace reopening files, reviewing the work or obtaining approval.
 

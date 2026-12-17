@@ -44,7 +44,7 @@ class CheckerTests(unittest.TestCase):
 
     def check(self, scope, status, *codes, lang=None, root=None):
         command = [
-            sys.executable, "-IB", str(CHECKER), "--root", str(root or self.root),
+            sys.executable, "-IB", "-X", "utf8", str(CHECKER), "--root", str(root or self.root),
             "--scope", scope,
         ]
         if lang is not None:
@@ -54,6 +54,7 @@ class CheckerTests(unittest.TestCase):
             command, capture_output=True, encoding="utf-8", env=environment, timeout=15
         )
         output = result.stdout + result.stderr
+        self.assertNotIn("Traceback (most recent call last)", output)
         self.assertEqual(result.returncode, status, output)
         for code in codes:
             self.assertIn(code, output)
@@ -132,6 +133,141 @@ class CheckerTests(unittest.TestCase):
         self.write(index, "[Task](T001-sample/work-log.md)")
         self.write(EN_LOG, EN_CHECKPOINTS)
         self.check(scope, 0, lang="en")
+
+    def project(self, english=False):
+        if english:
+            scope, home = "en/05-books", "en/05-books/books.md"
+            self.write("en/01-guide/project-index.md", "[Books](../05-books/books.md)")
+            folder, content = "rounds", EN_CHECKPOINTS
+        else:
+            scope, home = "05-选书", "05-选书/选书.md"
+            self.write("01-开始这里/项目索引.md", "[选书](../05-选书/选书.md)")
+            folder, content = "轮次", ZH_CHECKPOINTS
+        for number in ("R001", "R002"):
+            self.write(f"{scope}/{folder}/{number}.md", content)
+        return scope, home
+
+    @staticmethod
+    def pair(number, english=False):
+        if english:
+            return (f"[Project](rounds/{number}.md#project-checkpoint) "
+                    f"[Recorder](rounds/{number}.md#recorder-checkpoint)")
+        return f"[项目](轮次/{number}.md#项目停点) [记录](轮次/{number}.md#记录员停点)"
+
+    def test_previous_round_marked_current(self):
+        scope, home = self.project()
+        self.write(scope + "/轮次/R001.md", ZH_CHECKPOINTS.replace("等待审阅。", "已结束，已由 R002 接替。"))
+        self.write(scope + "/轮次/R002.md", ZH_CHECKPOINTS.replace("等待审阅。", "当前送审轮，等待用户审核。"))
+        self.write(home, "## 当前工作\nR001 " + self.pair("R001"))
+        self.check(scope, 1, "ROUND_MISMATCH", "R001", "R002")
+        self.write(home, "## 当前工作\nR002 " + self.pair("R002"))
+        self.check(scope, 0)
+
+    def test_history_does_not_supply_current_links(self):
+        scope, home = self.project()
+        history = "## 历史与资料\nR001 " + self.pair("R001")
+        self.write(home, history)
+        self.check(scope, 1, "ROUND_UNCLEAR")
+        self.write(home, "## 当前工作\n当前有效轮次 R002，待审。\n" + history)
+        self.check(scope, 1, "NO_ROUND_LINK", "R002")
+        self.write(home, "## 当前工作\nR002 " + self.pair("R001") + "\n" + history)
+        self.check(scope, 1, "ROUND_MISMATCH")
+
+    def test_multiple_active_items_and_larger_history_id(self):
+        scope, home = self.project(True)
+        self.write(scope + "/rounds/R009.md", EN_CHECKPOINTS)
+        current = "## Current work\n- Topic A R001 " + self.pair("R001", True) + "\n- Topic B R002 "
+        history = "\n## History and materials\n" + self.pair("R009", True)
+        self.write(home, current + "[Project](rounds/R002.md#project-checkpoint)" + history)
+        self.check(scope, 1, "NO_ROUND_LINK", "R002", lang="en")
+        self.write(home, current + self.pair("R002", True) + history)
+        self.check(scope, 0, lang="en")
+        self.write(home, current + self.pair("R002", True) + history + "\n[Lost](lost.md)")
+        self.check(scope, 1, "BROKEN_LINK", lang="en")
+
+    def test_ambiguous_and_closed_projects(self):
+        scope, home = self.project(True)
+        self.write(home, "# Books\n" + self.pair("R001", True))
+        self.check(scope, 1, "ROUND_UNCLEAR", lang="en")
+        self.write(home, "## Current work\nNo active rounds.\n## History\n" + self.pair("R001", True))
+        self.check(scope, 0, lang="en")
+
+    def test_english_old_status_and_newer_unrelated_round(self):
+        scope, home = self.project(True)
+        self.write(scope + "/rounds/R002.md", EN_CHECKPOINTS.replace("Awaiting review.", "Round status: closed"))
+        self.write(home, "## Current work\nCurrent round: R002\n" + self.pair("R002", True))
+        self.check(scope, 1, "ROUND_MISMATCH", lang="en")
+        self.write(home, "## Current work\nCurrent round: R001\n" + self.pair("R001", True))
+        self.check(scope, 0, lang="en")
+
+    def test_cannot_combine_two_items_or_historical_anchors(self):
+        scope, home = self.project()
+        self.write(home, "## 当前工作\nR001 [项目](轮次/R001.md#项目停点)\n"
+                         "R002 [记录](轮次/R002.md#记录员停点)\n"
+                         "### 历史\n" + self.pair("R001") + "\n" + self.pair("R002"))
+        self.check(scope, 1, "NO_ROUND_LINK", "R001", "R002")
+
+    def test_duplicate_round_id_and_wrong_current_target(self):
+        scope, home = self.project()
+        self.write(scope + "/轮次/R002-另一份.md", ZH_CHECKPOINTS)
+        self.write(home, "## 当前工作\n有效轮次 R002 " + self.pair("R002"))
+        self.check(scope, 1, "ROUND_UNCLEAR", "R002")
+
+    def test_subproject_checks_its_own_rounds(self):
+        scope, home = self.project()
+        self.write(home, "## 当前工作\nR001 " + self.pair("R001") + "\n[分组](分组/分组.md)")
+        self.write(scope + "/分组/轮次/R001.md", ZH_CHECKPOINTS)
+        self.write(scope + "/分组/轮次/R002.md", ZH_CHECKPOINTS)
+        self.write(scope + "/分组/分组.md", "## 当前工作\nR002 " + self.pair("R001"))
+        self.check(scope, 1, "ROUND_MISMATCH", "分组/分组.md")
+        self.write(scope + "/分组/分组.md", "## 当前工作\nR002 " + self.pair("R002"))
+        self.check(scope, 0)
+
+    def test_status_in_history_is_not_a_current_declaration(self):
+        scope, home = self.project()
+        self.write(scope + "/轮次/R002.md", ZH_CHECKPOINTS + "\n## 过程与证据\n当前送审轮，等待审核。")
+        self.write(home, "## 当前工作\n选书 · 有效轮次 R001 " + self.pair("R001") +
+                   "\n## 历史与资料\n### 当前工作\n旧快照 R002 " + self.pair("R002"))
+        self.check(scope, 0)
+
+    def test_conflicting_links_on_separate_lines(self):
+        scope, home = self.project(True)
+        self.write(home, "## Current work\nCurrent round: R002\n" + self.pair("R002", True) +
+                   "\n" + self.pair("R001", True))
+        self.check(scope, 1, "ROUND_MISMATCH", "R001", lang="en")
+
+    def test_missing_round_folder_with_explicit_round(self):
+        self.write("01-开始这里/项目索引.md", "[选书](../05-选书/选书.md)")
+        self.write("05-选书/选书.md", "## 当前工作\n有效轮次 R002，等待送审。")
+        self.check("05-选书", 1, "NO_ROUND_LINK", "R002")
+
+    def test_history_cannot_rescue_a_broken_declaration(self):
+        scope, home = self.project()
+        self.write(home, "## 当前工作\n- 有效轮次 R002 [项目](轮次/R002.md#项目停点)\n"
+                         "## 历史与资料\n" + self.pair("R002"))
+        self.check(scope, 1, "NO_ROUND_LINK", "R002")
+
+    def test_mismatched_rounds_cannot_cancel_each_other_out(self):
+        scope, home = self.project(True)
+        start = "## Current work\n### A\nCurrent round: R001\n"
+        other = "\n### B\nCurrent round: R002\n"
+        self.write(home, start + self.pair("R002", True) + other + self.pair("R001", True))
+        self.check(scope, 1, "ROUND_MISMATCH", "R001", "R002", lang="en")
+        self.write(home, start + self.pair("R001", True) + other + self.pair("R002", True))
+        self.check(scope, 0, lang="en")
+
+    def test_history_snapshot_retains_its_original_wording(self):
+        scope, home = self.project()
+        self.write(scope + "/轮次/R001.md", ZH_CHECKPOINTS.replace("等待审阅。", "当前送审轮，等待用户审核。"))
+        self.write(home, "## 当前工作\nR002 " + self.pair("R002") + "\n## 历史与资料\nR001 " + self.pair("R001"))
+        self.check(scope, 0)
+
+    def test_unreadable_round_does_not_hide_another_broken_link(self):
+        scope, home = self.project()
+        self.write(home, "## 当前工作\nR002 " + self.pair("R002"))
+        self.write(scope + "/轮次/R001.md", b"\xff\xff")
+        self.write(scope + "/轮次/R002.md", ZH_CHECKPOINTS + "\n[稿件](missing.md)")
+        self.check(scope, 1, "UNREADABLE", "BROKEN_LINK")
 
     def test_blank_field_and_copied_instructions(self):
         self.write(ZH_LOG, ZH_CHECKPOINTS + "- **下一步**：待填\n")
