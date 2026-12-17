@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Customize](#make-it-your-own) · [Sample handoff](examples/book-club.en.md) · [Role guides](#role-guides) · [v1.0](#updating-a-private-copy) · [CC BY 4.0](LICENSE)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Customize](#make-it-your-own) · [Sample handoff](examples/book-club.en.md) · [Role guides](#role-guides) · [v1.0.1](#updating-a-private-copy) · [CC BY 4.0](LICENSE)
 
 **Give your AI team a shared memory of its work. Pick up where you left off, even in a new chat or with a different team.**
 
@@ -231,7 +231,9 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The latest stable release is **v1.0**. The main branch also includes later documentation updates. Review the [release notes](https://github.com/Jay-oldwang/dot-framework/releases). Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
+This template is **v1.0.1**. See the [release notes](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.1). This update expands the team handoff example and explains how to choose models and reasoning levels by role and adapt the template to another private cloud workspace.
+
+Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
 ## License
 
