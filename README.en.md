@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Try a handoff](#try-saving-and-resuming-a-draft) · [Role guides](#role-guides)
+**English** · [简体中文](README.md)　|　[v1.0](#updating-a-private-copy) · [CC BY 4.0](LICENSE)　|　[Get started](#get-started) · [Book club example](examples/book-club.en.md) · [Role guides](#role-guides)
 
 **“Can you open the draft we worked on last week and shorten the first paragraph?”**
 
@@ -10,49 +10,64 @@ Dot handles routine requests. For specialist work, a lead directs research and r
 
 ## Get started
 
-1. **Make a private copy.** Open the [public template](https://github.com/Jay-oldwang/dot-framework), select **Use this template → Create a new repository**, choose **Private** and create the repository. Reuse an existing private copy if you have one. Keep real work, screenshots, customer data and credentials out of the public template and its issues. [GitHub instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+You need access to Dot and a private GitHub repository. Read access lets you retrieve previous work. Verify writes before relying on automatic saving. Team features can wait.
+
+1. **Make a private copy.** Open the [public template](https://github.com/Jay-oldwang/dot-framework), select **Use this template → Create a new repository** and choose **Private**. Reuse an existing private copy if you have one. **Continue in the English README in your own repository.** Check the owner, repository name and Private label. Work log links open in the repository you are viewing. Keep real work out of the public template and its issues. [GitHub instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 2. **Connect GitHub.** In ChatGPT, open **Settings → Plugins → GitHub** if available and limit access to your copy where possible. The [standard GitHub connection](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) supports reading. To save automatically, Dot needs a separately authorized way to write and reopen files. You can also [save manually](#if-you-only-have-read-access).
 3. **Send this to Dot.** Replace the placeholder with your private repository URL. Send only this block for the first check.
 
 ```text
 My private workspace is [private GitHub repository URL].
-Reply in English. Check the owner and private visibility first. Use en/ for a new workspace.
+Reply in English. Verify ownership and private visibility first. If unsure, stop and explain how to check.
+Use en/ for a new workspace.
 Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/rules.md
 and en/custom-instructions.md. Follow the first connection guide.
-Report the repository, branch and revision you read, what worked and what is unverified.
-Recommend a minimal setup for solo work. We can choose team settings later.
-Keep my existing instructions intact. Preview changes and list the decisions I need to make.
+Report the repository, branch and revision you read. Show evidence for reading, saving and reopening,
+custom instructions and delegation. Mark untested capabilities.
+Suggest a solo setup with an account label, time zone and recording and sharing scope.
+Keep my current instructions. Preview the short additions and tell me how to verify them. Team settings can wait.
 Wait for approval. For now, do not write files, change settings, delegate or start work.
 ```
 
-**What should happen next?** Dot should tell you what it opened and which steps still need permission. Check the repository and revision. Choose an account label, what may be recorded and who may see it. You can approve just the fictional test below. If you want ongoing use, review the [custom instructions](en/custom-instructions.md), approve only the additions you want and ask Dot to reopen and verify them. If Dot cannot save settings, review and paste the approved text yourself where supported. Check each new account separately.
+**Review before saving.** Writes and delegation will usually be unverified after this read-only check. Confirm your private URL, account label, time zone and the [short version](en/custom-instructions.md#short-version). To help future chats find the workspace, send this after reviewing the preview. You can skip it for a one-time test.
+
+```text
+I confirm the proposed account label and time zone. Merge only the approved short additions
+into this Dot’s custom instructions. Keep existing requirements.
+Reopen and check the private URL, working directory and original requirements.
+If you cannot save directly, give me the text to copy.
+Do not write to the repository, enable routine saving or delegate.
+```
+
+If needed, merge and check the text manually in this Dot’s settings where supported. If you skipped setup, supply the private URL when needed in the next chat. Connect each new account separately.
 
 **Choose one place to keep records.** For a new English workspace use [en/](en/AGENTS.md) for rules, logs, templates and project folders. The Chinese edition starts at the repository root. Keep all accounts on the same set of records. If you already have work in one edition, continue there and ask for replies in your preferred language. Changing languages never requires a second log or a migration.
 
 ## Try saving and resuming a draft
 
-Use a fictional invitation so you can verify saving without sharing private material. This grants permission for one test only.
+Confirm the account label and time zone for this test. You can try it without saving persistent instructions. The prompt authorizes only this fictional example. If you know you only have read access, use the manual save option.
 
 ```text
 Draft a book club invitation for 12 people this Saturday at 3 pm. The venue is undecided.
 Work on your own. For this test only, save the work notes and full draft
 in the private workspace we just confirmed. Reopen the draft from the work log
 and give me a link to the saved version. Do not delegate or send the invitation.
-If you cannot save it, tell me. Do not switch accounts or services.
+If you cannot save, explain why and give me the complete entry and draft in one Markdown block
+for manual saving. Do not switch accounts or services.
 ```
 
-Open the link and check the draft. In a fresh conversation with the same Dot, ask the following without pasting the previous chat.
+Open the link and check the full draft in your private copy. If you [save manually](#if-you-only-have-read-access), commit it first. In a fresh conversation with the same Dot, send only this question without pasting the previous chat.
 
 ```text
 Where did we leave the book club invitation? Find the saved draft,
 link to it and tell me what is still undecided. Read only. Do not edit or send it.
 ```
 
-**Check the result.** The link should open the same text with the right time and headcount. Dot should flag the missing venue. Recalling details alone cannot prove retrieval. If you had to supply the repository URL again, you verified retrieval with a hint. Test team assignments and cross-account handoffs separately.
+**Check the result.** Open the private link and compare the same revision and text, including 12 people, Saturday at 3 pm and the undecided venue. If you supplied the URL again, you verified retrieval with a hint. A manual commit tests reading only. Verify automatic saving, unprompted retrieval, teamwork and cross-account handoffs separately.
 
 ### If you only have read access
 
-Ask Dot for a single Markdown entry with the date, time zone, request, decisions, full fictional draft and open question. Append it under **Log Entries** in your private copy of [the solo work log](en/02-desk/work-log.md#log-entries) and commit the edit. Then try the retrieval question above. This tests reading a saved draft. Automatic saving remains unverified.
+From **your private repository**, open `en/02-desk/work-log.md`. Under **Log Entries**, keep prior entries and add the date, time zone, request, decisions, full draft and open question from Dot. Commit the edit and try retrieval. If your work already lives in the Chinese edition, use its existing log. If a write may already have succeeded, check the latest commit before adding a duplicate.
 
 | What happened | What to check |
 | --- | --- |
@@ -87,7 +102,27 @@ These examples assume the corresponding work and recording permissions are in pl
 | “Pause venue booking. Continue the other preparations.” | The booking restriction stays in effect. Other authorized work continues. “Continue” alone cannot lift a pause. |
 | “Let’s just discuss it. Don’t change anything.” | Discuss only. No records, writes or unsolicited delegation. |
 
-For a team trial, first agree on the native channel, model, reasoning level, usage limits and sharing scope. Verify that both roles can receive reports and the recorder can write. Try the comparison request above with fictional details. Open the resulting task record. You should find the first entry verified before substantive research, the decisions, a complete draft and two checkpoints. Later ask “Where did we leave the club plan? Just show me the latest draft and the decision you need.” Compare it with the saved version.
+## Optional team trial
+
+See a [worked example of a handoff](examples/book-club.en.md). To try it yourself, ask for a proposal first.
+
+```text
+I want to try teamwork once. Recommend a native channel, model, reasoning levels,
+usage limits and sharing scope based on this account’s capabilities.
+Tell me what you have verified and what still needs testing. Wait for approval before assigning work or writing.
+```
+
+Only if you accept the proposal, adapt and send this message.
+
+```text
+I approve the proposed setup and authorize actual delegation and teamwork for this fictional task only.
+Save the work history and deliverables in this private workspace.
+Compare three ways to run a book club for 16 people with a total budget of 480 yuan per session.
+Give me costs, risks and a recommendation for review.
+Do not book, send or publish anything. Use only approved channels and quotas. Report any blockers.
+```
+
+Check [temporary tasks](en/03-team-tasks/README.md#task-index) or the existing project. Look for a first entry saved and checked before research, assignments, trade-offs, a complete draft and both checkpoints. In a fresh chat ask “Where did we leave the club plan? Show me the latest draft and open decisions. Read only.”
 
 ## Find your work
 
@@ -116,6 +151,10 @@ Teams have [two standing roles](en/01-guide/rules.md#two-standing-roles). The [l
 - [Additional handoff tests](en/01-guide/handoffs.md#additional-checks) · [Recorder handoff](en/01-guide/recorder.md#recorder-checkpoint)
 
 This framework does not grant permissions, start background monitoring, sync every conversation or guarantee execution. A successor can recover only what was saved and remains accessible. Check uncertain external actions before retrying.
+
+## Updating a private copy
+
+This template is **v1.0**. Review the [release notes](https://github.com/Jay-oldwang/dot-framework/releases). Record the current private commit and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
 ## License
 

@@ -1,4 +1,4 @@
-# Handoffs and verification · V2.0
+# Handoffs and verification
 
 ## Resuming assistant tasks
 

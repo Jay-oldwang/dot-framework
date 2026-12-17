@@ -1,4 +1,4 @@
-# Delegation and handoffs · V2.0
+# Delegation and handoffs
 
 [Dot](#dot-sends-the-handoff-brief) · [Lead](#lead-intake-and-recovery) · [Recorder](recorder.md) · [Temporary assignments](#temporary-assignments) · [Handling interruptions](handoffs.md)
 

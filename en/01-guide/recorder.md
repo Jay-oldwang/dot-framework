@@ -1,4 +1,4 @@
-# Recorder guide · V2.0
+# Recorder guide
 
 [Project overview](project-index.md) · [Authorization Boundaries](rules.md#routine-recording-and-role-recovery) · [Assignment and Dual Checkpoint Template](../70-templates/round.md#project-checkpoint) · [Handling interruptions](handoffs.md#what-to-share-at-handoff)
 
@@ -6,7 +6,7 @@ The recorder is responsible for establishing facts, distilling what happened, pr
 
 ## Assistant follow-ups
 
-For assistant tasks involving the team, the sole authorized recorder for that task maintains the record. Add a commitment and a project or temporary task link to the [Dot desk](../02-desk/desk.md) only when separate follow-up or aggregation is needed. Project facts, pauses, and acceptance remain with the affected project. For an item already registered independently by Dot, take over only after checking the original ID (or, if there is no ID, the original record and version), confirmation that the previous owner has stopped writing, and any undelivered information, following [desk writing scope](rules.md#who-can-write-to-the-desk). Both parties must not maintain it at the same time. For assistant-only tasks without team involvement, the responsible Dot handles them under that rule.
+For assistant tasks involving the team, the sole authorized recorder for that task maintains the record. Only the responsible Dot adds a separate follow-up or summary commitment to the [Dot desk](../02-desk/desk.md) with a project or task link. The recorder supplies evidence and leaves the desk entry to Dot. Project facts, pauses, and acceptance remain with the affected project. For an item already registered independently by Dot, take over only after checking the original ID (or, if there is no ID, the original record and version), confirmation that the previous owner has stopped writing, and any undelivered information, following [desk writing scope](rules.md#who-can-write-to-the-desk). Both parties must not maintain it at the same time. For assistant-only tasks without team involvement, the responsible Dot handles them under that rule.
 
 ## Four checks at intake
 

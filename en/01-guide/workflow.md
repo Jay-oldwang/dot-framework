@@ -1,4 +1,4 @@
-# Workflow · V2.0
+# Workflow
 
 For assistant requests, start at the [Dot desk](../02-desk/desk.md). For team work, check [temporary team tasks](../03-team-tasks/README.md) and [formal projects](project-index.md), then read the latest decisions and checkpoints before replying. Go straight to the relevant item when it is clear.
 

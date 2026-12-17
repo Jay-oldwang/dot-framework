@@ -1,4 +1,4 @@
-# Saving changes and maintaining the workspace · V2.0
+# Saving changes and maintaining the workspace
 
 Applies to authorized work. A simple inquiry does not create a draft or reading log. When there is new analysis, a decision, or a deliverable, follow the [actual authorization](rules.md#delivery-and-recording-permissions). The Dot handling independent assistant work maintains its records. A sole recorder maintains project and team records. Both must check versions, remove duplicates, read back changes, and confirm that originals open.
 
@@ -32,6 +32,10 @@ Applies to authorized work. A simple inquiry does not create a draft or reading 
 - Save the original's location, the record, and version links together whenever possible. The relevant account must actually read the material to confirm cross-account access. If this cannot be confirmed, mark it unverified. Do not claim on another person's behalf that they have taken over.
 
 **Check sources before deduplicating.** Compare the project, round, assignment, task or event ID, version, and evidence. Do not rewrite a report that adds no facts. For late evidence from an original round, follow [adding evidence to an old round](#5-adding-evidence-from-a-previous-lead). Ask about the source of conflicting information. If it affects the user's intent, verify with Dot. Update [both checkpoints](../70-templates/round.md#project-checkpoint) according to the actual changes.
+
+### Checking links in copied templates
+
+Shared rule links start at the repository root `/`, including `/en/` for English. Keep only the sections you need. Substitute actual IDs and files. Resolve relative paths from the **new file's directory**. For example, link from `en/05-book-club/book-club.md` to `rounds/R001-selection.md#project-checkpoint`. Recalculate for subprojects and temporary tasks. From the index, reopen the record, both checkpoints and the deliverables in the private copy. Replace any links back to blank templates. Mark missing targets and leave the handoff unconfirmed until resolved.
 
 ## 3. Stagger saves and correct the actual entry point
 

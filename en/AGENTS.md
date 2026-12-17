@@ -2,7 +2,7 @@
 
 [English setup](../README.en.md#get-started) · [Chinese edition](../AGENTS.md)
 
-For a new English workspace, all paths in examples start at `en/` unless explicitly repository-relative. Keep every account on the same workspace. If the user is already using the Chinese directory tree, continue those records in place and reply in English when requested. Switching languages never starts a second project, record or numbering sequence.
+For a new English workspace, all paths in examples start at `en/` unless explicitly repository-relative. Keep every account on the same workspace. If the user is already using the Chinese directory tree, continue those records in place and reply in English when requested. Switching languages never starts a second project, record or numbering sequence. The repository’s `examples/` folder and `DEMO-` identifiers are fictional. Exclude them from task matching, status checks, handoffs and numbering.
 
 [Dot desk](02-desk/desk.md) · [Project index](01-guide/project-index.md) · [Standing rules](01-guide/rules.md) · [Handoffs and verification](01-guide/handoffs.md)
 

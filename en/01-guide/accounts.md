@@ -21,4 +21,4 @@ Record only confirmed items that may be retained. Include the account and scope.
 - Routine recording and sharing permissions, confidential material and writable directories
 - Approved team channels, models and reasoning levels under [role and quota rules](rules.md#models-and-usage-limits)
 - Usage limits, account-specific exceptions and expiration dates
-- The default is Beijing time (UTC+08:00). If the user chooses another time zone, apply it throughout the workspace. Show the zone and record times to the minute.
+- Offer a time zone at setup. State the default of Beijing time (UTC+08:00) if none is chosen. Keep the existing workspace zone until a change and its effective time are confirmed. Preserve historical zones. Show the zone and record times to the minute.
