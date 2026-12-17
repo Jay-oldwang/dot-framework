@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [See a handoff](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [v1.0.2](#updating-a-private-copy)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [v1.1.0](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -9,6 +9,8 @@ You spent three days refining a plan with an AI team. On day four, the agent tha
 Dot Framework keeps the work in a private workspace you control. **Dot handles routine requests, a specialist lead directs complex assignments, and a recorder saves the work history and complete drafts each round.** The next time you say “Pick up where we left off,” an authorized replacement can find the original, see which decisions still stand and tell you what needs your approval.
 
 The framework consists of Markdown instructions and templates for ChatGPT Dot. No coding or server setup is required. [Try it with Dot alone](#try-saving-and-resuming-a-draft) · [See how a team works](#how-the-team-works)
+
+**From the field**　One proposal went from one authorized account to another and back, leaving five drafts. How did the new lead identify the one the user received? [Follow the handoff and see where the team jumped ahead →](case-studies/cross-account.en.md)
 
 ## Which draft should a new team edit?
 
@@ -55,13 +57,13 @@ Prefer a smaller example? The [book club walkthrough](examples/book-club.en.md) 
 
 ### What we tested
 
-These observations come from the original team’s daily work and controlled tests.
+These three reports cover the maintainer’s own work and controlled exercises with an earlier version of the workspace. They draw on records and debriefs from the time. We omitted identities, identifying business details and source files. We keep these reports separate from the fictional walkthrough above and make no claim of external adoption.
 
-| Scenario | What happened |
+| Field report | What the team found |
 | --- | --- |
-| Teamwork | Dot appointed a specialist lead who delegated as needed. The recorder logged work in stages, reopened the files and checked the version sent for review. |
-| Cross-account handoff | A second authorized account retrieved a review draft and open decisions, then revised it. The first account resumed from the same record. |
-| Interrupted work | In controlled tests a lead resumed an interrupted recorder. When both roles were replaced, the new team picked up the work from existing records. |
+| [Two accounts, five drafts. Which one should the next team edit?](case-studies/cross-account.en.md) | A second account verified the review copy, raised four questions and revised the plan with permission. The first account retrieved the revision and continued the same task. |
+| [Both roles changed. How did the team verify the previous draft?](case-studies/team-replacement.en.md) | A comparison confirmed that the old draft survived intact. In a separate interruption drill, the last recorded check was one version behind the saved text. |
+| [The recorder’s run had ended. Was the research still moving?](case-studies/recorder-resumption.en.md) | The lead had resumed the recorder twice before the user checked in. The team could retrieve the full review copy but only a summary of the partial draft. |
 
 Someone had to initiate and check recovery. Each account needs its own access. Unsaved material cannot be recovered from the workspace. **Unattended operation, automatic recovery after an unexpected failure and first-time setup of this public template on a fresh account remain unverified.**
 
@@ -237,7 +239,7 @@ This framework does not grant permissions, start background monitoring, sync eve
 
 ## Updating a private copy
 
-The [v1.0.2 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.0.2) includes both revised READMEs, a team workflow diagram and the [podcast editor handoff](examples/beta-launch.en.md). If you already use v1.0.1, you can merge the README changes and add the two new example files without reconfiguring Dot.
+The [v1.1.0 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.1.0) adds [three field reports in English and Chinese](#what-we-tested). If you use v1.0.2, you can read them online. To include them in your copy, add `case-studies/` and merge the relevant edits to both READMEs and both AGENTS.md files so Dot skips the reports when checking for open work or resuming a task.
 
 Record the current private revision and merge only the rule and blank template changes you want. Keep your logs, deliverables, preferences, projects and custom instructions. Never overwrite your entire copy or submit private edits upstream. Reopen an old draft through its original entry point and verify that restrictions still apply.
 
