@@ -1,6 +1,6 @@
 # Dot Framework
 
-**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.2.2](#updating-a-private-copy)
+**English** · [简体中文](README.md)　|　[Get started](#get-started) · [Field reports](#what-we-tested) · [Walkthrough](examples/beta-launch.en.md) · [Customize](#make-it-your-own) · [Role guides](#role-guides) · [Health check](#workspace-health-check) · [v1.3.0](#updating-a-private-copy)
 
 **Build an AI team with ChatGPT Dot. Keep projects moving when the team changes.**
 
@@ -53,6 +53,10 @@ flowchart LR
 - **The lead owns the result.** The lead decides how to approach the task, assigns temporary agents as needed and reviews the exact version for delivery. Each agent sends the same work directly to both the lead and the recorder.
 - **The recorder prepares the handoff.** One recorder per active task tracks contributions, decisions and failed attempts, saves full drafts and reopens them to verify the contents. Each handoff answers two questions. **Where did the work stop? Which files were saved?**
 
+**Three people said they were ready. Has work started?** The recorder saves a short opening entry in the designated private workspace and reopens it through the index. The lead verifies it, assigns work and checks each person’s acceptance and first action before reporting who has started. If the recorder’s run has ended when the first draft arrives, the lead [resumes the recorder or arranges a handoff](en/01-guide/rules.md#reuse-before-creation) without waiting for the other drafts.
+
+Dot and the lead agree on [the next update](en/01-guide/handoffs.md#proactive-follow-up). Dot can schedule a single check when needed only if the feature is available and authorized. Try asking “Which drafts are in the private workspace? Give me links I can reopen.”
+
 Prefer a smaller example? The [book club walkthrough](examples/book-club.en.md) shows how a team revises a budget while keeping a booking on hold.
 
 ### What we tested
@@ -72,7 +76,7 @@ Someone had to initiate and check recovery. Each account needs its own access. U
 
 Edit the instructions and rules in your private copy, or [ask Dot to preview the changes](en/01-guide/accounts.md#customize-the-team). Keep the conventions that fit your work.
 
-- **Models and reasoning.** Our original team specified **GPT-6.3 Astra / Ultra** for the lead and recorder. Temporary agents used the same model, with reasoning levels chosen by the lead for each task. [Choose settings by role](en/01-guide/rules.md#models-and-usage-limits) based on availability, budget and needs. The template grants no permission to run models or spend credits.
+- **Models and reasoning.** Share one private workspace across accounts. [Choose settings per account](en/01-guide/accounts.md#account-specific-settings) or let the lead select levels for temporary agents. Each assignment follows your current request, then the assigning account’s settings, then your confirmed defaults. A level fixed for all delegates applies at every step. The template grants no permission to run models or spend credits.
 - **Responsibilities and records.** Ask Dot to relay only or handle routine requests independently. In your [custom instructions](en/custom-instructions.md), specify what to record, who may read it and when to wait for approval.
 - **Storage.** The walkthrough uses a private GitHub repository. You can adapt the framework for [another private cloud workspace](#use-another-cloud-service). Check that Dot can read, save and retrieve files there.
 
@@ -88,7 +92,7 @@ These three steps use GitHub. Using a private drive or team document space? [Ski
 My private workspace is [private GitHub repository URL].
 Reply in English. Verify ownership and private visibility first. If unsure, stop and explain how to check.
 Use en/ for a new workspace.
-Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/rules.md
+Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/accounts.md, en/01-guide/rules.md
 and en/custom-instructions.md. Follow the first connection guide.
 Report the repository, branch and revision you read. Show evidence for reading, saving and reopening,
 custom instructions and delegation. Mark untested capabilities.
@@ -109,7 +113,7 @@ Do not write to the repository, enable routine saving or delegate.
 
 If needed, merge and check the text manually in this Dot’s settings where supported. If you skipped setup, supply the private URL when needed in the next chat. Connect each new account separately.
 
-**Choose one place to keep records.** For a new English workspace use [en/](en/AGENTS.md) for rules, logs, templates and project folders. The Chinese edition starts at the repository root. Keep all accounts on the same set of records. If you already have work in one edition, continue there and ask for replies in your preferred language. Changing languages never requires a second log or a migration.
+**Choose one place to keep records.** For a new English workspace use [en/](en/AGENTS.md) for rules, logs, templates and project folders. The Chinese edition starts at the [repository root](AGENTS.md). Keep all accounts on the same set of records. If you already have work in one edition, continue there and ask for replies in your preferred language. Changing languages never requires a second log or a migration.
 
 ## Use another cloud service
 
@@ -122,7 +126,7 @@ Already using GitHub? [Try saving and resuming a draft](#try-saving-and-resuming
 ```text
 My private workspace is [cloud folder URL or connected path]. Check ownership, sharing and access in read-only mode.
 Stop and explain if you cannot verify privacy. Reply in English.
-Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/rules.md and en/custom-instructions.md.
+Read en/AGENTS.md, en/01-guide/setup.md, en/01-guide/accounts.md, en/01-guide/rules.md and en/custom-instructions.md.
 Keep existing work in place. Which files could you open? How are versions identified?
 Flag any links or permissions that need adjustment. Preview short instructions using this location.
 Keep existing requirements. Follow the first connection guide to confirm my account label, time zone and sharing scope.
@@ -216,17 +220,22 @@ usage limits and sharing scope based on this account’s capabilities.
 Tell me what you have verified and what still needs testing. Wait for approval before assigning work or writing.
 ```
 
+The trial below includes a [recorder write check](en/01-guide/setup.md#verify-team-write-access) if needed. Even if Dot can save solo work, verify that the recorder can write and another member can reopen those entries in the private workspace.
+
 Only if you accept the proposal, adapt and send this message.
 
 ```text
 I approve the proposed setup and authorize actual delegation and teamwork for this fictional task only.
 Save the work history and deliverables in this private workspace.
+If the recorder’s write access is unverified, first test creating, appending to and reopening a separate fictional record.
 Compare three ways to run a book club for 16 people with a total budget of 480 yuan per session.
 Give me costs, risks and a recommendation for review.
 Do not book, send or publish anything. Use only approved channels and quotas. Report any blockers.
 ```
 
 Check [temporary tasks](en/03-team-tasks/README.md#task-index) or the existing project. Look for a first entry saved and checked before research, assignments, trade-offs, a complete draft and both checkpoints. In a fresh chat ask “Where did we leave the club plan? Show me the latest draft and open decisions. Read only.”
+
+For routine use after the trial, ask Dot to list the account’s delegation permissions, writable locations, audience, usage limits and whether scheduled checks are allowed. Confirm the scope before saving it. A trial grants no standing permission.
 
 ## Find your work
 
@@ -249,7 +258,7 @@ Teams have [two standing roles](en/01-guide/rules.md#two-standing-roles). The [l
 ## Reference
 
 - [Agent entry point](en/AGENTS.md) · [Custom instructions](en/custom-instructions.md) · [Account preferences](en/01-guide/accounts.md#workspace-preferences)
-- [Everyday requests](en/01-guide/workflow.md) · [Standing rules](en/01-guide/rules.md) · [Models and usage limits](en/01-guide/rules.md#models-and-usage-limits)
+- [Everyday requests](en/01-guide/workflow.md) · [Account labels](en/01-guide/accounts.md) · [Standing rules](en/01-guide/rules.md) · [Models and usage limits](en/01-guide/rules.md#models-and-usage-limits)
 - [Create a project](en/01-guide/projects.md) · [Project home page](en/70-templates/project.md) · [Round and checkpoints](en/70-templates/round.md)
 - [Safe saves and conflicts](en/01-guide/saving.md) · [Handoffs and verification](en/01-guide/handoffs.md) · [Maintenance log](en/01-guide/maintenance.md)
 - [Additional handoff tests](en/01-guide/handoffs.md#additional-checks) · [Recorder handoff](en/01-guide/recorder.md#recorder-checkpoint)
@@ -257,6 +266,8 @@ Teams have [two standing roles](en/01-guide/rules.md#two-standing-roles). The [l
 This framework does not grant permissions, start background monitoring, sync every conversation or guarantee execution. A successor can recover only what was saved and remains accessible. Check uncertain external actions before retrying.
 
 ## Updating a private copy
+
+**[v1.3.0](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.3.0) updates delegation and handoffs.** From v1.2.2, merge the agent entry point, role guides, temporary task guide and round template in the language directory you use. Add the [blank account table](en/01-guide/accounts.md#account-specific-settings) to your existing page and keep your preferences. Ask Dot to preview changes to [custom instructions](en/custom-instructions.md), then merge only what you approve. Try a team assignment and reopen one original draft. The checker is unchanged in this release.
 
 The [v1.2.2 release](https://github.com/Jay-oldwang/dot-framework/releases/tag/v1.2.2) flags conflicting historical status, missing subproject links and stale task indexes. It also distinguishes active IDs from continuation notes. See the [fourth field report](case-studies/current-round.en.md).
 
